@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flowik Automation — Automação com IA, n8n, APIs e Sites Inteligentes</title>
+<meta name="description" content="Menos trabalho manual e mais processos impulsionados por IA. Implementamos automações com n8n, integrações de API, sites com IA integrada e consultoria sob medida para empresas.">
+<meta name="theme-color" content="#04060a">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://flowik.online/">
+<link rel="alternate" hreflang="pt-BR" href="https://flowik.online/">
+<link rel="alternate" hreflang="en" href="https://flowik.online/?lang=en">
+<link rel="alternate" hreflang="es" href="https://flowik.online/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://flowik.online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flowik Automation">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://flowik.online/">
+<meta property="og:title" content="Flowik Automation — Automação com IA, n8n, APIs e Sites Inteligentes">
+<meta property="og:description" content="Menos trabalho manual e mais processos impulsionados por IA. Implementamos automações com n8n, integrações de API, sites com IA integrada e consultoria sob medida para empresas.">
+<meta property="og:image" content="https://flowik.online/logo-flowik.png?v=12">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flowik Automation — Automação com IA, n8n, APIs e Sites Inteligentes">
+<meta name="twitter:description" content="Menos trabalho manual e mais processos impulsionados por IA. Implementamos automações com n8n, integrações de API, sites com IA integrada e consultoria sob medida para empresas.">
+<meta name="twitter:image" content="https://flowik.online/logo-flowik.png?v=12">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://flowik.online/#organization","name":"Flowik Automation","url":"https://flowik.online/","logo":"https://flowik.online/logo-flowik.png","email":"contact@flowik.com.br","sameAs":["https://www.instagram.com/flowikautomation/","https://www.linkedin.com/company/flowik-automation"],"description":"Startup de tecnologia especializada em automação de processos com IA, workflows em n8n, integrações de API, criação de sites com IA integrada e consultoria de implementação de inteligência artificial."},{"@type":"WebSite","@id":"https://flowik.online/#website","url":"https://flowik.online/","name":"Flowik Automation","inLanguage":["pt-BR","en","es"],"publisher":{"@id":"https://flowik.online/#organization"}},{"@type":"Service","name":"Automação de Processos com IA e n8n","serviceType":"AI Process Automation","provider":{"@id":"https://flowik.online/#organization"},"url":"https://flowik.online/automacao-ia","description":"Automação inteligente de processos manuais com IA, n8n e integrações de API."},{"@type":"Service","name":"Criação de Sites com IA Integrada","serviceType":"AI Website Development","provider":{"@id":"https://flowik.online/#organization"},"url":"https://flowik.online/sites-ia","description":"Sites exclusivos e rápidos com assistente de IA integrado que qualifica leads 24h."},{"@type":"Service","name":"Implementação e Consultoria de IA","serviceType":"AI Consulting","provider":{"@id":"https://flowik.online/#organization"},"url":"https://flowik.online/consultoria-ia","description":"Diagnóstico, plano prático de implementação de IA generativa e treinamento de equipes."}]}</script>
+<link rel="icon" href="logo-flowik.png?v=12" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=12">
+<script type="text/plain" data-flowik-pixel async src="https://flowik.online/api/offers/pixel.js?key=ba7dcd82a7a449e49cd55c117ce2c11f23a2ffc32ddf406696665e4b28d34123"></script>
+</head>
+<body data-route="home" class="ready" data-title-key="title.home">
+<canvas id="flow" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+
+<!-- INTRO: lime ring counts the page in, folds into the logo -->
+<div id="intro" aria-hidden="true" style="display:none">
+  <svg class="ring" viewBox="0 0 200 200"><circle class="ring-bg" cx="100" cy="100" r="92"/><circle class="ring-fg" id="ringFg" cx="100" cy="100" r="92"/></svg>
+  <span class="count" id="count">00</span>
+  <div class="iplate" id="iplate"><img src="logo-flowik.png?v=12" alt="Flowik"></div>
+</div>
+
+<!-- FIXED EXPANDING/MINIMIZING LIME PLATE -> DOCKS INTO #hcore -->
+<div class="plate" id="plate" aria-hidden="true">
+  <div class="plate-in" id="plateIn">
+    <span class="mono" data-i18n="plate.eyebrow">flowik / sob medida</span>
+    <h2 data-i18n-html="plate.h2">Você foca nos clientes.<br>A tecnologia fica <em>com a gente.</em></h2>
+    <div class="plate-list mono">
+      <span data-i18n="plate.p1">atendimento 24h</span>
+      <span data-i18n="plate.p2">mais vendas</span>
+      <span data-i18n="plate.p3">equipe produtiva</span>
+      <span data-i18n="plate.p4">zero complicação</span>
+      <span data-i18n="plate.p5">suporte próximo</span>
+    </div>
+  </div>
+  <span class="plate-logo" id="plateLogo"><img src="logo-flowik.png?v=12" alt="Flowik"></span>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Flowik Automation">
+    <span class="mark" id="logo"><img src="logo-flowik.png?v=12" alt="Flowik"></span>
+    <span>Flowik</span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <div class="nav-item">
+      <a class="nav-link" href="services.html"><span data-i18n="nav.services">Serviços</span> <svg class="ic-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="nav-drop"><div class="nav-drop-in">
+        <a href="service-automation.html"><b data-i18n="nav.svc.auto">Automação com IA</b><span data-i18n="nav.svc.auto.sub">Atendimento, vendas e rotina no automático</span></a>
+        <a href="service-websites.html"><b data-i18n="nav.svc.web">Sites com IA Integrada</b><span data-i18n="nav.svc.web.sub">Design exclusivo + assistente que vende 24h</span></a>
+        <a href="service-consulting.html"><b data-i18n="nav.svc.cons">Implementação de IA</b><span data-i18n="nav.svc.cons.sub">Plano prático e treinamento para sua equipe</span></a>
+      </div></div>
+    </div>
+    <a href="how-it-works.html" data-i18n="nav.how">Como funciona</a>
+    <a href="customers.html" data-i18n="nav.customers">Clientes</a>
+    <a href="about.html" data-i18n="nav.about">Sobre nós</a>
+  </nav>
+  <div class="nav-r">
+    <div class="lang-sw" id="langSw">
+      <button id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ic-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="langLabel">PT</span><svg class="ic-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="lang-menu" role="menu">
+        <button type="button" data-set-lang="pt">Português <span>PT</span></button>
+        <button type="button" data-set-lang="en">English <span>EN</span></button>
+        <button type="button" data-set-lang="es">Español <span>ES</span></button>
+      </div>
+    </div>
+    <a class="btn lime sm" href="diagnosis.html" data-i18n="nav.cta">Diagnóstico grátis</a>
+    <button class="burger" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-ribbon="hero">
+  <div class="hero-copy">
+    <span class="pill rv"><i></i><span data-i18n="hero.pill">implementação de IA · automação de processos</span></span>
+    <h1 data-split data-i18n-html="hero.h1" class="mbt">Menos Trabalho Manual. Mais Processos Impulsionados por <em>IA.</em></h1>
+    <p class="lead rv" style="--d:.08s" data-i18n="hero.lead">Implementamos inteligência artificial e automação de processos sob medida para eliminar tarefas repetitivas, integrar ferramentas e liberar sua equipe do trabalho manual.</p>
+    <div class="cta-row rv" style="--d:.14s">
+      <a class="btn lime" href="diagnosis.html" data-i18n="hero.cta1">Diagnóstico grátis</a>
+      <a class="btn ghost" href="how-it-works.html"><span class="tri"></span><span data-i18n="hero.cta2">Ver como funciona</span></a>
+    </div>
+      </div>
+
+  <div class="stage rv" style="--d:.1s">
+    <div class="glass" id="tilt">
+      <div class="g-bar">
+        <span data-i18n="hero.gTitle">Automação de processos com IA</span><span class="sep"></span><span class="dim" data-i18n="hero.gSteps">implementação sob medida · zero retrabalho</span>
+        <span class="live"><i></i><span data-i18n="hero.gLive">ativo agora</span></span>
+      </div>
+      <div class="canvas-area">
+        <div class="tools"><b aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7.07 17 2.51-7.39L21 11.07z"/></svg></b><b aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></b><b aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></b><b aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></b></div>
+        <span class="zoom">100%</span>
+        <svg class="wires" id="heroWires" viewBox="0 0 600 300" preserveAspectRatio="none">
+          <path id="w1" d="M168 150 C 215 150, 205 82, 262 82"/>
+          <path id="w2" d="M168 150 C 215 150, 205 218, 262 218"/>
+          <path id="w3" d="M408 82 C 450 82, 440 150, 470 150"/>
+          <path id="w4" d="M408 218 C 450 218, 440 150, 470 150"/>
+        </svg>
+        <span class="wlabel" style="left:32%;top:31%" data-i18n="hero.yes">rotina</span>
+        <span class="wlabel" style="left:32%;top:66%" data-i18n="hero.else">análise</span>
+        <div class="node" id="nA" style="left:3%;top:40%"><b data-i18n="hero.nA">Tarefa entrou no fluxo</b><small data-i18n="hero.nASub">e-mail, planilha ou sistema</small></div>
+        <div class="node" id="nB" style="left:44%;top:16%"><b data-i18n="hero.nB">IA executa o processo</b><small data-i18n="hero.nBSub">lê, preenche e integra</small></div>
+        <div class="node" id="nC" style="left:44%;top:61%"><b data-i18n="hero.nC">IA analisa e resume</b><small data-i18n="hero.nCSub">prepara decisão pronta</small></div>
+        <div class="node" id="nD" style="left:79%;top:40%"><b data-i18n="hero.nD">Processo concluído</b><small data-i18n="hero.nDSub">equipe livre do manual</small></div>
+      </div>
+      <div class="runs"><small data-i18n="hero.lastRuns">acontecendo agora</small><ul id="runs"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONNECTS (REAL BRAND SVG LOGOS) ============ -->
+<section class="connects" id="product" data-ribbon="hero">
+  <p class="mono dim rv" data-type data-i18n="conn.type">funciona junto com as ferramentas que sua equipe já usa todo dia</p>
+  <div class="strip rv" id="strip" style="--d:.1s">
+    <div class="line"></div><span class="runner" id="runner"></span>
+
+    <div class="app" aria-label="WhatsApp"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#25D366" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/>
+        <path fill="#fff" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+      </svg>
+    </b><span>whatsapp</span></div>
+
+    <div class="app" aria-label="Instagram"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F58529"/>
+            <stop offset="50%" stop-color="#DD2A7B"/>
+            <stop offset="100%" stop-color="#8134AF"/>
+          </linearGradient>
+        </defs>
+        <rect width="24" height="24" rx="6" fill="url(#igGrad)"/>
+        <rect x="4.5" y="4.5" width="15" height="15" rx="4.2" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/>
+      </svg>
+    </b><span>instagram</span></div>
+
+    <div class="app" aria-label="Facebook"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+        <path fill="#fff" d="M15.12 12.95l.47-3.07h-2.95V7.89c0-.84.41-1.66 1.73-1.66h1.34V3.62s-1.22-.21-2.38-.21c-2.43 0-4.01 1.47-4.01 4.13v2.34H6.62v3.07h2.7v7.42c.54.09 1.1.13 1.66.13s1.12-.04 1.66-.13v-7.42h2.48z"/>
+      </svg>
+    </b><span>facebook</span></div>
+
+    <div class="app" aria-label="Google"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M21.4 12.2c0-.7-.1-1.3-.2-2H12v3.8h5.3c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 2.9-4.3 2.9-7.3z"/>
+        <path fill="#34A853" d="M12 21.8c2.6 0 4.9-.9 6.5-2.3l-3.2-2.5c-.9.6-2 .9-3.3.9-2.6 0-4.7-1.7-5.5-4H3.2v2.6c1.6 3.2 4.9 5.3 8.8 5.3z"/>
+        <path fill="#FBBC05" d="M6.5 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.2C2.6 8.8 2.2 10.4 2.2 12s.4 3.2 1 4.5l3.3-2.6z"/>
+        <path fill="#EA4335" d="M12 6.1c1.4 0 2.7.5 3.7 1.5l2.8-2.8C16.9 3.2 14.6 2.2 12 2.2c-3.9 0-7.2 2.1-8.8 5.3l3.3 2.6c.8-2.3 2.9-4 5.5-4z"/>
+      </svg>
+    </b><span>google</span></div>
+
+    <div class="app" aria-label="Gmail"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M3.5 19.5h3V11l-4.2-3.1v10.4c0 .7.5 1.2 1.2 1.2z"/>
+        <path fill="#34A853" d="M17.5 19.5h3c.7 0 1.2-.5 1.2-1.2V7.9L17.5 11v8.5z"/>
+        <path fill="#FBBC04" d="M17.5 11l4.2-3.1v-1c0-1.5-1.7-2.4-2.9-1.5L17.5 6.4V11z"/>
+        <path fill="#EA4335" d="M6.5 11l5.5 4.1 5.5-4.1V6.4L12 10.5 6.5 6.4V11z"/>
+        <path fill="#C5221F" d="M2.3 6.9v1L6.5 11V6.4L5.2 5.4C4 4.5 2.3 5.4 2.3 6.9z"/>
+      </svg>
+    </b><span>gmail</span></div>
+
+    <div class="app" aria-label="Slack"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/>
+        <path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/>
+        <path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/>
+        <path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/>
+      </svg>
+    </b><span>slack</span></div>
+
+    <div class="app" aria-label="Stripe"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="5" fill="#635BFF"/>
+        <path fill="#fff" d="M11.12 9.45c0-.67.55-.93 1.46-.93 1.3 0 2.95.4 4.25 1.1V5.74c-1.42-.56-2.83-.79-4.25-.79-3.47 0-5.78 1.81-5.78 4.84 0 4.72 6.5 3.97 6.5 6.01 0 .79-.69 1.05-1.65 1.05-1.43 0-3.26-.59-4.7-1.38v3.94c1.6.69 3.22.98 4.7.98 3.56 0 6.01-1.76 6.01-4.82-.02-5.1-6.54-4.19-6.54-6.12z"/>
+      </svg>
+    </b><span>stripe</span></div>
+
+    <div class="app" aria-label="HubSpot"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#FF7A59" d="M17.2 8.7V5.9a2.1 2.1 0 1 0-1.6 0v2.8a4.7 4.7 0 0 0-2.3.94l-6.1-4.74a2.4 2.4 0 1 0-1 1.28l6 4.66a4.72 4.72 0 1 0 5-2.14zm-.8 7.5a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/>
+      </svg>
+    </b><span>hubspot</span></div>
+
+    <div class="app" aria-label="Notion"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#F3F4F0" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.98-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933z"/>
+      </svg>
+    </b><span>notion</span></div>
+
+    <div class="app" aria-label="GitHub"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#F3F4F0" d="M12 .5C5.649.5.5 5.649.5 12c0 5.08 3.292 9.39 7.865 10.91.575.106.785-.25.785-.555 0-.273-.01-1-.015-1.96-3.2.695-3.875-1.542-3.875-1.542-.523-1.328-1.278-1.682-1.278-1.682-1.044-.714.08-.7.08-.7 1.154.082 1.762 1.186 1.762 1.186 1.026 1.758 2.693 1.25 3.35.956.104-.743.4-1.25.73-1.538-2.555-.29-5.242-1.278-5.242-5.688 0-1.257.45-2.285 1.186-3.09-.118-.29-.514-1.462.113-3.048 0 0 .966-.31 3.165 1.18A11.02 11.02 0 0 1 12 6.06c.978.005 1.963.132 2.883.388 2.198-1.49 3.162-1.18 3.162-1.18.628 1.586.233 2.758.115 3.048.738.805 1.185 1.833 1.185 3.09 0 4.42-2.69 5.394-5.255 5.68.413.356.78 1.057.78 2.13 0 1.538-.014 2.778-.014 3.155 0 .308.208.667.79.554C20.212 21.386 23.5 17.078 23.5 12 23.5 5.649 18.351.5 12 .5z"/>
+      </svg>
+    </b><span>github</span></div>
+
+    <div class="app" aria-label="Salesforce"><b>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#00A1E0" d="M10.02 5.42a4.1 4.1 0 0 1 3.51-1.97c1.66 0 3.09.99 3.74 2.41a3.5 3.5 0 0 1 1.43-.3C20.77 5.56 22.45 7.26 22.45 9.35s-1.68 3.79-3.75 3.79a3.7 3.7 0 0 1-.82-.09 2.9 2.9 0 0 1-2.59 1.61c-.39 0-.77-.08-1.11-.22a3.35 3.35 0 0 1-3.16 2.26c-1.41 0-2.62-.87-3.11-2.1a3.3 3.3 0 0 1-.71.08c-1.93 0-3.5-1.56-3.5-3.48 0-1.35.77-2.52 1.9-3.1a3.9 3.9 0 0 1 3.65-2.69c.27 0 .53.03.77.08z"/>
+        <text x="12" y="12.2" fill="#fff" text-anchor="middle" font-size="4.4" font-family="Inter,sans-serif" font-weight="600" font-style="italic">sf</text>
+      </svg>
+    </b><span>salesforce</span></div>
+
+    <div class="app"><b>+</b><span data-i18n="conn.more">e muito mais</span></div>
+  </div>
+</section>
+
+<!-- ============ STORYTELLING: THE FUTURE OF AI & PROJECTIONS ============ -->
+<section class="future wrap" id="ai-future" data-ribbon="aurora">
+  <div class="split-head">
+    <div>
+      <span class="pill rv"><i></i><span data-i18n="fut.pill">o futuro dos negócios</span></span>
+      <h2 data-split data-i18n-html="fut.h2" class="mbt">A IA não é uma moda. É a nova base de <em>como se trabalha.</em></h2>
+    </div>
+    <p class="sub rv" style="--d:.2s" data-i18n="fut.sub">Enquanto muitas empresas ainda perdem horas em tarefas manuais, a diferença entre liderar e ficar para trás já está sendo decidida por quem implementa inteligência artificial agora.</p>
+  </div>
+
+  <div class="story-grid">
+    <article class="card story-card rv">
+      <span class="story-era" data-i18n="fut.c1.era">01 · o limite do manual</span>
+      <h3 data-i18n="fut.c1.h3">Planilhas soltas e retrabalho cobram caro</h3>
+      <p data-i18n="fut.c1.p">Durante anos, crescer significava contratar mais pessoas apenas para copiar dados, conferir documentos e repetir a mesma rotina. Esse modelo já chegou ao limite.</p>
+      <span class="story-note" data-i18n="fut.c1.note">horas perdidas todos os dias</span>
+    </article>
+
+    <article class="card story-card rv" style="--d:.1s">
+      <span class="story-era" data-i18n="fut.c2.era">02 · a virada da implementação</span>
+      <h3 data-i18n="fut.c2.h3">A IA entra dentro dos processos reais</h3>
+      <p data-i18n="fut.c2.p">Hoje, o salto vem de integrar inteligência artificial diretamente na operação: lendo pedidos, organizando informações, atualizando sistemas e preparando decisões em segundos.</p>
+      <span class="story-note" data-i18n="fut.c2.note">onde a Flowik atua com você</span>
+    </article>
+
+    <article class="card story-card horizon rv" style="--d:.2s">
+      <span class="story-era" data-i18n="fut.c3.era">03 · o futuro próximo (2027–2030)</span>
+      <h3 data-i18n="fut.c3.h3">Operações autônomas e times mais estratégicos</h3>
+      <p data-i18n="fut.c3.p">Nos próximos anos, fluxos inteligentes vão sustentar a maior parte da rotina operacional — liberando pessoas para criar, relacionar-se com clientes e decidir o rumo da empresa.</p>
+      <span class="story-note" data-i18n="fut.c3.note">quem começa cedo ganha vantagem</span>
+    </article>
+  </div>
+
+  <div class="card proj-board rv" style="--d:.12s" id="projBoard">
+    <div class="proj-chart-box">
+      <div class="c-top" style="margin-bottom:4px">
+        <span class="mono" data-i18n="fut.chartTop">projeção de eficiência operacional · 2025–2030</span>
+        <span class="chip-live mono"><i></i><span data-i18n="fut.chartTag">visão 2030</span></span>
+      </div>
+      <svg class="proj-svg" viewBox="0 0 540 220" aria-label="Projeção de eficiência operacional com IA de 2025 a 2030">
+        <defs>
+          <linearGradient id="projGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(56,165,255,.30)"/>
+            <stop offset="100%" stop-color="rgba(56,165,255,0)"/>
+          </linearGradient>
+        </defs>
+        <line class="proj-grid-line" x1="20" y1="36" x2="520" y2="36"/>
+        <line class="proj-grid-line" x1="20" y1="88" x2="520" y2="88"/>
+        <line class="proj-grid-line" x1="20" y1="140" x2="520" y2="140"/>
+        <line class="proj-grid-line" x1="20" y1="190" x2="520" y2="190"/>
+
+        <path class="proj-manual-line" d="M24 166 C 140 162, 260 158, 390 156 C 445 155, 485 154, 514 152"/>
+        <path class="proj-ai-area" d="M24 164 C 130 154, 210 124, 290 96 C 375 66, 442 48, 514 30 L514 190 L24 190 Z"/>
+        <path class="proj-ai-line" d="M24 164 C 130 154, 210 124, 290 96 C 375 66, 442 48, 514 30"/>
+
+        <circle class="proj-dot-ring" cx="514" cy="30" r="10"/>
+        <circle class="proj-dot" cx="514" cy="30" r="4"/>
+        <circle class="proj-dot" cx="290" cy="96" r="3"/>
+
+        <text class="proj-axis" x="24" y="210">2025</text>
+        <text class="proj-axis" x="176" y="210">2026</text>
+        <text class="proj-axis" x="336" y="210">2028</text>
+        <text class="proj-axis" x="488" y="210">2030</text>
+      </svg>
+      <div class="proj-legend">
+        <span class="ai"><i></i><span data-i18n="fut.legAi">empresas com IA implementada nos processos</span></span>
+        <span class="man"><i></i><span data-i18n="fut.legMan">operações presas no trabalho manual</span></span>
+      </div>
+      <div class="ctx-callout" data-i18n="fut.callout">O futuro não substitui empresas — mas empresas com processos automáticos e IA superam rapidamente aquelas que ainda dependem de tarefas manuais.</div>
+    </div>
+
+    <div class="proj-metrics">
+      <div class="proj-item">
+        <div class="proj-item-top"><b data-count="70" data-suf="%">0%</b><small class="mono dim" data-i18n="fut.m1.tag">até 2030</small></div>
+        <p data-i18n="fut.m1.p">das tarefas operacionais repetitivas tendem a ser executadas por automação e IA em negócios modernos.</p>
+        <div class="meter"><i style="--w:70%"></i></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-item-top"><b data-count="82" data-suf="%">0%</b><small class="mono dim" data-i18n="fut.m2.tag">mercado</small></div>
+        <p data-i18n="fut.m2.p">das empresas competitivas planejam integrar IA diretamente aos seus fluxos diários para escalar sem inflar custos.</p>
+        <div class="meter"><i style="--w:82%"></i></div>
+      </div>
+      <div class="proj-item">
+        <div class="proj-item-top"><b>+<span data-count="40" data-suf="%">0%</span></b><small class="mono dim" data-i18n="fut.m3.tag">produtividade</small></div>
+        <p data-i18n="fut.m3.p">é o ganho projetado para equipes que eliminam retrabalho manual com implementação estruturada de IA.</p>
+        <div class="meter silver"><i style="--w:64%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 CORE FLOWIK SERVICES BENTO ============ -->
+<section class="wrap sec-space" id="services-pillars" data-ribbon="soft">
+  <div class="split-head">
+    <div>
+      <span class="pill rv"><i></i><span data-i18n="pil.pill">nossos serviços</span></span>
+      <h2 data-split data-i18n-html="pil.h2" class="mbt">Três soluções para acelerar seu <em>negócio.</em></h2>
+    </div>
+    <p class="sub rv" style="--d:.2s" data-i18n="pil.sub">Escolha uma frente ou combine as três em um projeto exclusivo, desenhado para a realidade e o orçamento da sua empresa.</p>
+  </div>
+  <div class="services-bento">
+    <a class="card svc-card rv" href="service-automation.html">
+      <div class="svc-ic"><svg viewBox="0 0 24 24"><path d="M5 12h4l3-7 3 14 3-7h1"/></svg></div>
+      <span class="num" data-i18n="pil.s1.tag">01 / automação</span>
+      <h3 data-i18n="pil.s1.h3">Automação de Processos com IA</h3>
+      <p data-i18n="pil.s1.p">Acabe com o trabalho repetitivo de copiar dados, responder perguntas iguais e cobrar retornos manualmente. Deixe a rotina fluir sozinha.</p>
+      <div class="svc-tags"><span>WhatsApp</span><span>Vendas</span><span>Rotina</span><span>24h</span></div>
+      <span class="svc-go" data-i18n="pil.s1.cta">Entender automação →</span>
+    </a>
+    <a class="card svc-card rv" style="--d:.1s" href="service-websites.html">
+      <div class="svc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 14l2 2 4-4"/></svg></div>
+      <span class="num" data-i18n="pil.s2.tag">02 / site + ia</span>
+      <h3 data-i18n="pil.s2.h3">Criação de Sites com IA Integrada</h3>
+      <p data-i18n="pil.s2.p">Um site marcante que não fica só parado na internet: ele conversa com o visitante, tira dúvidas e entrega contatos prontos para fechar.</p>
+      <div class="svc-tags"><span>Exclusivo</span><span>Assistente IA</span><span>PT/EN/ES</span><span>Vendas</span></div>
+      <span class="svc-go" data-i18n="pil.s2.cta">Entender sites IA →</span>
+    </a>
+    <a class="card svc-card rv" style="--d:.2s" href="service-consulting.html">
+      <div class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <span class="num" data-i18n="pil.s3.tag">03 / consultoria</span>
+      <h3 data-i18n="pil.s3.h3">Implementação e Consultoria de IA</h3>
+      <p data-i18n="pil.s3.p">Um plano claro para colocar inteligência artificial no dia a dia da sua empresa com segurança, acompanhamento e treinamento do time.</p>
+      <div class="svc-tags"><span>Diagnóstico</span><span>Plano claro</span><span>Treinamento</span><span>Apoio</span></div>
+      <span class="svc-go" data-i18n="pil.s3.cta">Entender consultoria →</span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ GLUE (PLAIN LANGUAGE) ============ -->
+<section class="glue wrap" id="how" data-ribbon="aurora">
+  <div class="split-head">
+    <div><span class="pill rv"><i></i><span data-i18n="glue.pill">no dia a dia</span></span>
+    <h2 data-split data-i18n-html="glue.h2" class="mbt">Menos trabalho manual. Mais <em>resultado.</em></h2></div>
+    <p class="sub rv" style="--d:.2s" data-i18n="glue.sub">Atualizar planilhas, conferir documentos, repassar informações e enviar cobranças. A Flowik assume essa parte repetitiva para seu time focar no que importa.</p>
+  </div>
+
+  <div class="feat">
+    <div class="feat-copy rv"><span class="num">01</span><h3 data-split data-i18n="glue.f1.h3">Cada etapa anda sem ninguém precisar lembrar</h3><p data-i18n="glue.f1.p">Quando um pedido, e-mail ou solicitação entra na empresa, a IA entende o conteúdo, atualiza os sistemas e avisa o responsável certo em segundos.</p></div>
+    <div class="card trace rv" style="--d:.12s" id="trace">
+      <div class="c-top"><span class="mono" data-i18n="glue.f1.top">novo processo</span><span class="mono dim" data-i18n="glue.f1.total">fluxo ativo</span></div>
+      <div class="tr"><span data-i18n="glue.f1.r1">✓ receber solicitação</span><div class="tb"><i style="--l:0%;--w:34%"></i></div><em data-i18n="glue.f1.t1">na hora</em></div>
+      <div class="tr"><span data-i18n="glue.f1.r2">✓ ler e organizar dados</span><div class="tb"><i style="--l:34%;--w:22%"></i></div><em data-i18n="glue.f1.t2">rápido</em></div>
+      <div class="tr"><span data-i18n="glue.f1.r3">✓ atualizar sistemas</span><div class="tb"><i style="--l:56%;--w:16%"></i></div><em data-i18n="glue.f1.t3">pronto</em></div>
+      <div class="tr"><span class="dim" data-i18n="glue.f1.r4">… encaminhar resumo</span><div class="tb"><i class="wait" style="--l:72%;--w:28%"></i></div><em class="dim" data-i18n="glue.f1.wait">confirmando</em></div>
+      <div class="axis mono"><span>0</span><span>50</span><span>100</span><span>150</span><span>200 ms</span></div>
+    </div>
+  </div>
+
+  <div class="feat rev">
+    <div class="feat-copy rv"><span class="num">02</span><h3 data-split data-i18n="glue.f2.h3">Aprovações onde sua equipe já conversa</h3><p data-i18n="glue.f2.p">Precisa validar uma proposta ou responder um pedido especial? Tudo chega mastigado no chat da equipe para decidir com um clique.</p></div>
+    <div class="card slack rv" style="--d:.12s" id="slack">
+      <div class="c-top"><span class="mono" data-i18n="glue.f2.chan">#comercial</span><span class="mono dim" data-i18n="glue.f2.today">hoje</span></div>
+      <div class="msgs" id="msgs"></div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="feat-copy rv"><span class="num">03</span><h3 data-split data-i18n="glue.f3.h3">Histórico claro de tudo que aconteceu</h3><p data-i18n="glue.f3.p">Acompanhe quantas tarefas foram concluídas automaticamente, quanto tempo sua equipe economizou e onde surgem novos ganhos.</p></div>
+    <div class="card iso rv" style="--d:.12s" id="iso">
+      <div class="c-top"><span class="mono dim" data-i18n="glue.f3.sub">processos concluídos por dia</span><span class="mono" data-i18n="glue.f3.avg">crescimento contínuo</span></div>
+      <svg id="isoSvg" viewBox="0 0 520 210"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLATE (scroll spacer; fixed #plate glides into #hcore) ============ -->
+<section class="plate-wrap" id="plateWrap" data-ribbon="aurora">
+  <div class="plate-stick"></div>
+</section>
+
+<!-- ============ SIMPLICITY & EFFICIENCY ============ -->
+<section class="reliab wrap" data-ribbon="aurora">
+  <div class="split-head">
+    <div><span class="pill rv"><i></i><span data-i18n="rel.pill">sem complicação</span></span>
+    <h2 data-split data-i18n-html="rel.h2" class="mbt"><em>Simples</em> para quem usa. Forte para quem cresce.</h2></div>
+    <p class="sub rv" style="--d:.2s" data-i18n="rel.sub">Você não precisa entender de programação nem trocar os programas que já usa. Nós cuidamos de toda a configuração por trás.</p>
+  </div>
+  <div class="two">
+    <div class="card rv" data-stagger>
+      <h3 data-i18n="rel.c1.h3">Tudo conectado em um só lugar</h3>
+      <p class="cp" data-i18n="rel.c1.p">WhatsApp, site, agenda, e-mail e cadastro de clientes trabalhando em equipe, sem ninguém precisar copiar e colar informação.</p>
+      <small class="mono dim" data-i18n="rel.c1.s1">suas ferramentas falando a mesma língua</small>
+      <svg class="hub" id="hub" viewBox="0 0 400 190">
+        <path id="h1" d="M52 120 C 110 120, 140 98, 176 98"/>
+        <path id="h2" d="M118 46 C 140 70, 150 92, 176 98"/>
+        <path id="h3" d="M282 46 C 260 70, 250 92, 224 98"/>
+        <path id="h4" d="M348 120 C 290 120, 260 98, 224 98"/>
+        <g class="hn"><circle cx="40" cy="120" r="16"/>
+          <svg x="31" y="111" width="18" height="18" viewBox="0 0 24 24"><path fill="#E01E5A" d="M5 15.2a2.5 2.5 0 1 1-2.5-2.5H5v2.5zm1.3 0a2.5 2.5 0 1 1 5 0v6.3a2.5 2.5 0 1 1-5 0v-6.3z"/><path fill="#36C5F0" d="M8.8 5a2.5 2.5 0 1 1 2.5-2.5V5H8.8zm0 1.3a2.5 2.5 0 0 1 0 5H2.5a2.5 2.5 0 1 1 0-5h6.3z"/><path fill="#2EB67D" d="M19 8.8a2.5 2.5 0 1 1 2.5 2.5H19V8.8zm-1.3 0a2.5 2.5 0 0 1-5 0V2.5a2.5 2.5 0 1 1 5 0v6.3z"/><path fill="#ECB22E" d="M15.2 19a2.5 2.5 0 1 1-2.5 2.5V19h2.5zm0-1.3a2.5 2.5 0 0 1 0-5h6.3a2.5 2.5 0 1 1 0 5h-6.3z"/></svg>
+          <text class="lb" x="40" y="154">slack</text></g>
+        <g class="hn"><circle cx="110" cy="38" r="16"/>
+          <svg x="102" y="30" width="16" height="16" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#635BFF"/><path fill="#fff" d="M11.1 9.5c0-.7.6-.9 1.5-.9 1.3 0 2.9.4 4.2 1.1V5.7c-1.4-.5-2.8-.8-4.2-.8-3.5 0-5.8 1.8-5.8 4.8 0 4.7 6.5 4 6.5 6 0 .8-.7 1.1-1.7 1.1-1.4 0-3.2-.6-4.7-1.4v3.9c1.6.7 3.2 1 4.7 1 3.6 0 6-1.8 6-4.8 0-5.1-6.5-4.2-6.5-6z"/></svg>
+          <text class="lb" x="110" y="72">stripe</text></g>
+        <g class="hn"><circle cx="290" cy="38" r="16"/>
+          <svg x="281" y="29" width="18" height="18" viewBox="0 0 24 24"><path fill="#336791" d="M17.3 3c-1.5-.5-3-.3-4.2.3-.6-.3-1.3-.4-2.2-.4-1.2.1-2.2.6-3 1.3-1-.1-2.3.3-3.3 1.2-1.7 1.5-2.2 4.5-.9 7.4.9 2 2.5 3.7 4.1 3.7.6 0 1.1-.2 1.5-.6.4.9.9 1.7 1.6 2.3.5.4 1 .6 1.5.7l.1 2.6c0 .4.4.7.8.7.4 0 .8-.4.8-.8l-.2-3.2c1-.2 1.9-1 2.3-2 .9-.2 1.8-.7 2.5-1.6 1.4-1.7 2-4.4 1.7-7-.3-2.1-1.3-4-3.1-4.6z"/><circle fill="#fff" cx="9.6" cy="9.2" r="1.1"/></svg>
+          <text class="lb" x="290" y="72">postgres</text></g>
+        <g class="hn"><circle cx="360" cy="120" r="16"/>
+          <svg x="351" y="111" width="18" height="18" viewBox="0 0 24 24"><path fill="#FF7A59" d="M17.2 8.7V5.9a2.1 2.1 0 1 0-1.6 0v2.8a4.7 4.7 0 0 0-2.3.9L7.2 4.9a2.4 2.4 0 1 0-1 1.3l6 4.6a4.7 4.7 0 1 0 5-2.1zm-.8 7.5a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></svg>
+          <text class="lb" x="360" y="154">hubspot</text></g>
+        <g class="hcore" id="hcore">
+          <rect class="hcore-halo" x="170" y="68" width="60" height="60" rx="16"/>
+          <rect class="hcore-bg" x="176" y="74" width="48" height="48" rx="12"/>
+          <rect class="hcore-inner" x="184" y="82" width="32" height="32" rx="8"/>
+          <image href="logo-flowik.png?v=12" x="186" y="84" width="28" height="28" preserveAspectRatio="xMidYMid meet"/>
+        </g>
+      </svg>
+      <small class="mono dim" data-i18n="rel.c1.s2">configuração completa feita pela Flowik</small>
+    </div>
+    <div class="card rv" style="--d:.12s">
+      <h3 data-i18n="rel.c2.h3">Mais agilidade em cada área da empresa</h3>
+      <p class="cp" data-i18n="rel.c2.p">Quando o processo para de depender de memória e planilhas soltas, cada setor responde mais rápido e vende com mais consistência.</p>
+      <small class="mono dim" data-i18n="rel.c2.s1">ganho médio de produtividade após implementação</small>
+      <div class="reg"><span><span data-i18n="rel.c2.r1">Comercial</span><small data-i18n="rel.c2.r1s">resposta e agendamento</small></span><div class="meter"><i style="--w:92%"></i></div><em data-count="92" data-suf="%">0%</em></div>
+      <div class="reg"><span><span data-i18n="rel.c2.r2">Operação</span><small data-i18n="rel.c2.r2s">tarefas sem retrabalho</small></span><div class="meter silver"><i style="--w:85%"></i></div><em data-count="85" data-suf="%">0%</em></div>
+      <div class="reg"><span><span data-i18n="rel.c2.r3">Atendimento</span><small data-i18n="rel.c2.r3s">dúvidas resolvidas na hora</small></span><div class="meter silver"><i style="--w:96%"></i></div><em data-count="96" data-suf="%">0%</em></div>
+      <small class="mono dim" data-i18n="rel.c2.s2">acompanhamento próximo com nossa equipe</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TUESDAY ============ -->
+<section class="tuesday wrap" data-ribbon="aurora">
+  <div class="split-head">
+    <div><span class="pill rv"><i></i><span data-i18n="tue.pill">visão simples</span></span>
+    <h2 data-split data-i18n-html="tue.h2" class="mbt">Uma <em>terça-feira,</em> com a Flowik trabalhando.</h2></div>
+    <p class="sub rv" style="--d:.2s" data-i18n="tue.sub">Enquanto sua equipe atende clientes e fecha negócios, o restante da rotina acontece de forma organizada em segundo plano.</p>
+  </div>
+  <div class="t-grid">
+    <div class="card heat rv" id="heat">
+      <div class="c-top"><span class="mono dim" data-i18n="tue.hmTitle">movimento da semana</span><span class="chip-live mono"><i></i><span data-i18n="tue.nextRun">novo contato em</span> <b id="nextRun">4s</b></span></div>
+      <div class="hm-grid">
+        <div class="hm-hours mono"><span>09</span><span>11</span><span>13</span><span>15</span></div>
+        <div class="hm" id="hm"></div>
+      </div>
+      <div class="hm-days mono"><span>seg</span><span class="on">ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+    </div>
+    <div class="card ringc rv" style="--d:.1s" id="ringc">
+      <small class="mono dim" data-i18n="tue.dialTop">automático</small>
+      <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="fg" id="dialFg" cx="60" cy="60" r="50"/></svg><b id="dialTxt">0%</b></div>
+      <small class="mono dim center" data-i18n="tue.dialSub">das tarefas repetitivas acontecem sem ninguém precisar parar</small>
+    </div>
+  </div>
+  <div class="t-row">
+    <div class="card small rv">
+      <small class="mono dim" data-i18n="tue.waitTop">atenção da equipe</small>
+      <div class="avs"><i>MA</i><i>OB</i><i>MS</i><i>TE</i><i>JL</i></div>
+      <div class="big-row"><b class="big" data-count="3">0</b><span class="mono dim" data-i18n="tue.approvals">decisões rápidas</span></div>
+      <small class="mono dim" data-i18n="tue.waitSub">Só chega até você aquilo que realmente precisa de olhar humano</small>
+    </div>
+    <div class="card small rv" style="--d:.1s">
+      <small class="mono dim" data-i18n="tue.failTop">ritmo de atendimento</small>
+      <svg class="waves" viewBox="0 0 300 90" preserveAspectRatio="none"><path id="wv1"/><path id="wv2"/></svg>
+      <div class="wv-leg mono dim"><span class="rec"><i></i><span data-i18n="tue.rec">respondidos na hora</span></span><span class="fail"><i></i><span data-i18n="tue.fail">aguardando pessoa</span></span></div>
+    </div>
+    <div class="card small rv" style="--d:.2s">
+      <small class="mono dim" data-i18n="tue.mapTop">atuação global</small>
+      <svg class="map" id="map" viewBox="0 0 300 120"></svg>
+      <small class="mono dim" data-i18n="tue.mapSub">Projetos e sites preparados para clientes em qualquer país</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="numbers wrap" id="customers" data-ribbon="aurora">
+  <div class="split-head">
+    <div><span class="pill rv"><i></i><span data-i18n="num.pill">resultados reais</span></span>
+    <h2 data-split data-i18n-html="num.h2" class="mbt">Tempo devolvido para sua <em>equipe.</em></h2></div>
+    <p class="sub rv" style="--d:.2s" data-i18n="num.sub">Mais velocidade no atendimento, menos erro manual e mais clareza para tomar decisões no dia a dia.</p>
+  </div>
+  <div class="stats">
+    <div class="st rv"><small class="mono dim" data-i18n="num.s1.top">agilidade</small><b data-count="62000">0</b><small class="mono dim" data-i18n="num.s1.sub">ações e atendimentos realizados automaticamente</small>
+      <svg class="spark" viewBox="0 0 200 50" preserveAspectRatio="none"><defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(56,165,255,.30)"/><stop offset="100%" stop-color="rgba(56,165,255,0)"/></linearGradient></defs><path class="spark-area" d="M0 44 L20 40 L40 42 L60 34 L80 36 L100 28 L120 30 L140 20 L160 22 L180 12 L200 8 L200 50 L0 50 Z"/><path class="spark-line" d="M0 44 L20 40 L40 42 L60 34 L80 36 L100 28 L120 30 L140 20 L160 22 L180 12 L200 8"/><circle class="spark-tip" cx="200" cy="8" r="3"/></svg></div>
+    <div class="st rv" style="--d:.1s"><small class="mono dim" data-i18n="num.s2.top">tempo livre</small><b data-count="11">0</b><small class="mono dim" data-i18n="num.s2.sub">horas devolvidas por semana para cada equipe</small>
+      <div class="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></div>
+    <div class="st rv" style="--d:.2s"><small class="mono dim" data-i18n="num.s3.top">confiança</small><b data-count="98" data-suf="%">0%</b><small class="mono dim" data-i18n="num.s3.sub">das rotinas concluídas corretamente de primeira</small>
+      <div class="meter thick"><i style="--w:98%"></i></div></div>
+  </div>
+  <div class="quotes">
+    <figure class="q rv"><blockquote data-i18n="num.q1">Paramos de perder clientes por demora na resposta. Hoje todo contato é atendido em segundos, mesmo fora do horário.</blockquote><figcaption><b>Marta Silvani</b><span class="mono dim" data-i18n="num.q1.r">diretora de operações, Fieldwr</span></figcaption></figure>
+    <figure class="q rv" style="--d:.1s"><blockquote data-i18n="num.q2">Nossa equipe deixou de montar relatórios na mão toda semana. Agora tudo chega pronto e fácil de entender.</blockquote><figcaption><b>Owen Brandt</b><span class="mono dim" data-i18n="num.q2.r">gestor comercial, Cassette</span></figcaption></figure>
+    <figure class="q rv" style="--d:.2s"><blockquote data-i18n="num.q3">O melhor foi ter alguém explicando tudo em português claro, sem complicar com termos difíceis.</blockquote><figcaption><b>Tom Ekelund</b><span class="mono dim" data-i18n="num.q3.r">sócio-fundador, Bright Coast</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ CTA (FREE DIAGNOSIS) ============ -->
+<section class="cta wrap" id="cta" data-ribbon="waves" style="padding-top:40px">
+  <div class="card brandcard rv">
+    <div class="bc-top"><span class="mark"><img src="logo-flowik.png?v=12" alt="Flowik"></span><b>Flowik Automation</b></div>
+    <img class="brand-wm" src="logo-flowik.png?v=12" alt="" aria-hidden="true">
+    <p data-i18n="cta.brandDesc">Automação, sites inteligentes e IA sob medida para fazer sua empresa crescer sem aumentar a sobrecarga do time.</p>
+    <div class="touch"><small class="mono dim" data-i18n="cta.touch">acompanhe</small><span class="soc mono"><a href="https://www.linkedin.com/company/flowik-automation" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a><a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X">x</a><a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a><a href="https://www.instagram.com/flowikautomation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a></span></div>
+  </div>
+  <div class="card lime-card rv" style="--d:.12s">
+    <small class="mono" data-i18n="cta.eyebrow">diagnóstico gratuito</small>
+    <h2 data-split data-i18n-html="cta.h2">Descubra onde sua empresa pode <em>ganhar tempo</em> e vender mais.</h2>
+    <p data-i18n="cta.p">Não trabalhamos com pacotes prontos. Em uma conversa rápida e sem compromisso, entendemos sua rotina e montamos uma proposta feita para o tamanho e a necessidade do seu negócio.</p>
+    <div class="cta-actions">
+      <a class="btn black" href="diagnosis.html" data-i18n="cta.btn">Fazer diagnóstico grátis →</a>
+    </div>
+    <div class="cta-badges">
+      <span data-i18n="cta.b1">sem custo</span>
+      <span data-i18n="cta.b2">sem compromisso</span>
+      <span data-i18n="cta.b3">orçamento sob medida</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot wrap" data-ribbon="waves">
+  <div class="foot-top mono dim"><span><i></i><span data-i18n="foot.s1">projetos 100% personalizados</span></span><span><i></i><span data-i18n="foot.s2">atendimento próximo do início ao fim</span></span><span><i></i><span data-i18n="foot.s3">preço justo conforme sua demanda</span></span></div>
+  <div class="foot-grid">
+    <div class="fb"><div class="bc-top"><span class="mark sm"><img src="logo-flowik.png?v=12" alt="Flowik"></span><b>Flowik Automation</b></div>
+      <p data-i18n="foot.bio">Ajudamos empresas a vender mais, atender mais rápido e eliminar tarefas repetitivas com automação, sites inteligentes e IA aplicada de forma simples.</p></div>
+    <div><h6 class="mono" data-i18n="foot.c1">serviços</h6><a href="service-automation.html" data-i18n="foot.auto">Automação com IA</a><a href="service-websites.html" data-i18n="foot.web">Sites com IA</a><a href="service-consulting.html" data-i18n="foot.cons">Implementação de IA</a><a href="services.html" data-i18n="foot.allSvc">Todos os serviços</a></div>
+    <div><h6 class="mono" data-i18n="foot.c2">navegação</h6><a href="how-it-works.html" data-i18n="nav.how">Como funciona</a><a href="customers.html" data-i18n="nav.customers">Clientes</a><a href="about.html" data-i18n="nav.about">Sobre nós</a></div>
+    <div><h6 class="mono" data-i18n="foot.c3">empresa</h6><a href="about.html" data-i18n="nav.about">Sobre nós</a><a href="diagnosis.html" data-i18n="foot.contact">Diagnóstico grátis</a></div>
+    <div><h6 class="mono" data-i18n="foot.c4">legal</h6><a href="privacy.html" data-i18n="foot.privacy">Privacidade</a><a href="terms.html" data-i18n="foot.terms">Termos</a><a href="cookies.html" data-i18n="foot.cookies">Cookies</a></div>
+  </div>
+  <div class="foot-bot mono"><span data-i18n="foot.copy">© 2026 Flowik Automation. Todos os direitos reservados.</span><span data-i18n="foot.made">Automação, sites e IA sob medida</span></div>
+</footer>
+</main>
+<script src="i18n.js?v=12"></script>
+<script src="ribbon.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script src="flowik-crm.js?v=12" defer></script>
+</body>
+</html>

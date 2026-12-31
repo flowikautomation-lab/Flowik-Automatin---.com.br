@@ -1,0 +1,49 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/servicos", "destination": "/services.html" },
+    { "source": "/automacao-ia", "destination": "/service-automation.html" },
+    { "source": "/sites-ia", "destination": "/service-websites.html" },
+    { "source": "/consultoria-ia", "destination": "/service-consulting.html" },
+    { "source": "/como-funciona", "destination": "/how-it-works.html" },
+    { "source": "/clientes", "destination": "/customers.html" },
+    { "source": "/sobre-nos", "destination": "/about.html" },
+    { "source": "/diagnostico", "destination": "/diagnosis.html" },
+    { "source": "/cookies", "destination": "/cookies.html" },
+    { "source": "/privacidade", "destination": "/privacy.html" },
+    { "source": "/termos", "destination": "/terms.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://flowik.online; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://flowik.online; connect-src 'self' https://flowik.online; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(css|js|png|svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
