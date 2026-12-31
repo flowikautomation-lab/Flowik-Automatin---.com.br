@@ -1449,7 +1449,7 @@
       `<span class="ai-fab-tip" id="aiFabTip"></span>` +
       `<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPop">` +
       `<span class="ai-fab-dot" aria-hidden="true"></span>` +
-      `<span class="ai-mascot-frame"><img class="ai-mascot-img" src="mascote-flowik.png?v=14" alt="Flowy AI" width="46" height="46" decoding="async"></span>` +
+      `<span class="ai-mascot-frame"><img class="ai-mascot-img" src="mascote-flowik.png?v=15" alt="Flowy AI" width="46" height="46" decoding="async"></span>` +
       `<svg class="ai-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
       `</button>`;
 
@@ -1480,7 +1480,7 @@
       `<div class="ai-welcome" id="aiWelcome">` +
       `<div class="ai-hero-row">` +
       `<div><span class="ai-eyebrow" id="aiEyebrow"></span><h3 id="aiHeroH3"></h3><p id="aiHeroSub"></p></div>` +
-      `<div class="ai-hero-mascot"><img src="mascote-flowik.png?v=14" alt="Flowy AI" width="90" height="90" decoding="async"></div>` +
+      `<div class="ai-hero-mascot"><img src="mascote-flowik.png?v=15" alt="Flowy AI" width="90" height="90" decoding="async"></div>` +
       `</div>` +
       `<div class="ai-prompt-list" id="aiPrompts"></div>` +
       `</div>` +
@@ -1604,7 +1604,7 @@
       if (/crm|saas|meta|calendar|agenda|p[oó]s[- ]?atendimento|funil|pipeline|flowik\.online|audio|áudio|voz/.test(s)) {
         return { text: tr('aiw.aCrm', ''), actions: crmActions() };
       }
-      if (/n8n|auto|fluxo|workflow|whatsapp|api|integra/.test(s)) {
+      if (/auto|fluxo|workflow|whatsapp|api|integra/.test(s)) {
         return { text: tr('aiw.a1', ''), actions: diagActions() };
       }
       if (/site|web|landing|p[aá]gina|pagina/.test(s)) {
@@ -1683,6 +1683,7 @@
     function setOpen(next) {
       pop.classList.toggle('open', next);
       fab.classList.toggle('open', next);
+      wrap.classList.toggle('hidden', next);
       fab.setAttribute('aria-expanded', String(next));
       wrap.classList.remove('pulse');
       if (next && !askPane.hidden && !feed.hidden) setTimeout(() => inputEl.focus(), 180);

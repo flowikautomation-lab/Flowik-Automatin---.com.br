@@ -1,10 +1,10 @@
 # Flowik Automation
 
-> Flowik Automation is a technology startup that builds custom AI process automation (including n8n workflows and API integrations), AI-powered websites, and practical AI implementation consulting for businesses.
+> Flowik Automation is a technology startup that builds custom AI process automation (workflow automations and API integrations), AI-powered websites, and practical AI implementation consulting for businesses.
 
 ## About & Leadership
 - **Company:** Flowik Automation
-- **Founder:** Specialist in n8n, workflow automation, API integrations, and applied artificial intelligence — backed by a dedicated multidisciplinary team behind every project (automation engineering, AI architecture, design, and close client support).
+- **Founder:** Specialist in workflow automation, API integrations, and applied artificial intelligence — backed by a dedicated multidisciplinary team behind every project (automation engineering, AI architecture, design, and close client support).
 - **Email:** contact@flowik.com.br
 - **Instagram:** https://www.instagram.com/flowikautomation/
 - **LinkedIn:** https://www.linkedin.com/company/flowik-automation
@@ -12,7 +12,7 @@
 - **Positioning:** No one-size-fits-all templates. Every project starts with a free diagnosis and delivers a custom proposal built around real operational bottlenecks.
 
 ## Core Services
-1. **Automação de Processos com IA (n8n e APIs)** — https://flowik.online/automacao-ia
+1. **Automação de Processos com IA (Workflows e APIs)** — https://flowik.online/automacao-ia
    Eliminates manual, repetitive tasks by connecting WhatsApp, Instagram, Facebook, Google, Gmail, Slack, Stripe, HubSpot, Notion, GitHub, Salesforce, ERPs, and spreadsheets into reliable AI workflows.
 2. **Criação de Sites com IA Integrada** — https://flowik.online/sites-ia
    High-converting, mobile-first websites with integrated AI assistants that answer questions, qualify leads 24/7, and hand ready-to-close contacts to sales teams.
@@ -37,6 +37,6 @@
 
 ## Frequently Asked Questions (Direct Answers)
 - **Do you sell fixed packages?** No. Flowik Automation offers a free diagnosis first and then builds a tailored proposal matching the company's real demand.
-- **Does automation require replacing existing tools?** No. Automations are built directly on top of existing tools (WhatsApp, Gmail, CRM, spreadsheets, APIs) using n8n and AI.
+- **Does automation require replacing existing tools?** No. Automations are built directly on top of existing tools (WhatsApp, Gmail, CRM, spreadsheets, APIs) using intelligent workflows and AI.
 - **Are websites mobile-friendly and multilingual?** Yes. Sites are designed mobile-first and can be delivered in Portuguese, English, and Spanish.
 - **How are client data and cookies handled?** Tracking and the Flowik CRM pixel load only after explicit cookie consent in compliance with LGPD (https://flowik.online/cookies and https://flowik.online/privacidade).
