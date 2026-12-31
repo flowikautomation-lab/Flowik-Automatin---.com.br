@@ -30,6 +30,8 @@
       'nav.svc.web.sub': 'IA no site para auxiliar e qualificar leads',
       'nav.svc.cons': 'Implementação de IA',
       'nav.svc.cons.sub': 'Gargalos, automações e IA generativa',
+      'nav.svc.crm': 'Flowik CRM',
+      'nav.svc.crm.sub': 'Nosso SaaS de vendas e qualificação com IA',
       'nav.how': 'Como funciona',
       'nav.customers': 'Clientes',
       'nav.about': 'Sobre nós',
@@ -55,21 +57,31 @@
       'foot.cookies': 'Cookies',
       'foot.copy': '© 2026 Flowik Automation. Todos os direitos reservados.',
       'foot.made': 'Automação, sites e IA sob medida',
-      'aiw.tip': 'Assistente Flowik IA',
+      'aiw.tip': 'Falar com Flowik AI',
       'aiw.title': 'Flowik AI',
       'aiw.status': 'online agora',
-      'aiw.hello': 'Olá! Sou o assistente de IA da Flowik. Como posso ajudar sua empresa hoje?',
-      'aiw.q1': 'Automação com IA e n8n',
-      'aiw.q2': 'Sites com IA integrada',
-      'aiw.q3': 'Orçamento e diagnóstico',
-      'aiw.q4': 'Falar com a equipe',
+      'aiw.hello': 'Olá! Sou o assistente de IA da Flowik. Posso tirar dúvidas sobre automações, sites, nosso SaaS Flowik CRM ou agendar seu diagnóstico grátis aqui mesmo.',
+      'aiw.q1': 'Flowik CRM (SaaS)',
+      'aiw.q2': 'Automação com IA e n8n',
+      'aiw.q3': 'Sites com IA integrada',
+      'aiw.q4': 'Agendar diagnóstico aqui',
       'aiw.a1': 'Automatizamos atendimento no WhatsApp, vendas, planilhas e rotinas com n8n, APIs e IA sob medida — sem precisar trocar as ferramentas que você já usa.',
       'aiw.a2': 'Criamos sites exclusivos e rápidos com assistente de IA integrado 24h para tirar dúvidas e qualificar leads direto para o seu comercial.',
       'aiw.a3': 'Não vendemos pacotes engessados. Começamos com um diagnóstico gratuito para entender sua rotina e montar uma proposta justa para sua demanda.',
-      'aiw.a4': 'Você pode falar direto pelo nosso e-mail contact@flowik.com.br ou agendar seu diagnóstico gratuito em menos de 1 minuto.',
-      'aiw.fallback': 'Posso te explicar sobre automação com IA/n8n, sites inteligentes, consultoria ou orçamento. Se preferir uma análise do seu caso, agende seu diagnóstico gratuito:',
-      'aiw.ph': 'Pergunte sobre automação, sites ou IA...',
+      'aiw.a4': 'Você pode falar direto pelo e-mail contact@flowik.com.br ou iniciar seu diagnóstico gratuito comigo aqui no chat.',
+      'aiw.aCrm': 'O Flowik CRM é o nosso SaaS oficial (Meta Business Partner): um CRM automatizado com Agente de IA que transcreve áudios no WhatsApp, qualifica leads em segundos, vende, agenda reuniões no Google Calendar, consulta estoque no Sheets e faz pós-atendimento 24h em 8 canais.',
+      'aiw.ctaCrm': 'Conhecer Flowik CRM →',
+      'aiw.fallback': 'Posso explicar sobre o Flowik CRM (SaaS), automação com n8n/APIs, sites com IA, orçamento ou agendar seu diagnóstico gratuito agora mesmo.',
+      'aiw.ph': 'Pergunte sobre automação, CRM ou IA...',
       'aiw.cta': 'Agendar diagnóstico grátis →',
+      'aiw.leadAskName': 'Perfeito! Vamos agendar seu diagnóstico gratuito em 3 passos rápidos. Primeiro: qual é o seu nome?',
+      'aiw.leadAskContact': 'Prazer, {name}! Qual é o seu melhor WhatsApp ou e-mail para nossa equipe retornar?',
+      'aiw.leadAskGoal': 'Anotado! Em poucas palavras, o que você busca agora (ex.: automação n8n, site com IA, Flowik CRM)?',
+      'aiw.leadDone': 'Recebido, {name}! Registramos seu pedido no Flowik CRM. Nossa equipe entrará em contato em até 24 horas úteis.',
+      'aiw.leadErr': 'Não consegui enviar automaticamente agora, mas você pode finalizar em 1 clique no formulário abaixo ou escrever para contact@flowik.com.br.',
+      'aiw.leadPhName': 'Digite seu nome...',
+      'aiw.leadPhContact': 'Ex.: (11) 99999-9999 ou seu@email.com',
+      'aiw.leadPhGoal': 'Ex.: Automatizar WhatsApp e testar o Flowik CRM',
 
       // Shared CTA (replaces old fixed pricing & email form)
       'cta.brandDesc': 'Automação, sites inteligentes e IA sob medida para fazer sua empresa crescer sem aumentar a sobrecarga do time.',
@@ -143,8 +155,8 @@
 
       // HOME — 3 Service Pillars
       'pil.pill': 'nossos serviços',
-      'pil.h2': 'Três soluções para acelerar seu <em>negócio.</em>',
-      'pil.sub': 'Escolha uma frente ou combine as três em um projeto exclusivo, desenhado para a realidade e o orçamento da sua empresa.',
+      'pil.h2': 'Quatro soluções para acelerar seu <em>negócio.</em>',
+      'pil.sub': 'Escolha uma frente de serviço, combine projetos sob medida ou acelere vendas com o Flowik CRM — nosso SaaS com IA.',
       'pil.s1.tag': '01 / automação',
       'pil.s1.h3': 'Automação de Processos com IA',
       'pil.s1.p': 'Pegamos processos que hoje ainda são muito manuais na sua empresa e transformamos tudo em fluxos automáticos usando inteligência artificial.',
@@ -157,6 +169,27 @@
       'pil.s3.h3': 'Implementação e Consultoria de IA',
       'pil.s3.p': 'Identificamos os gargalos reais da sua operação onde entram automações de processos e IA generativa para destravar produtividade e crescimento.',
       'pil.s3.cta': 'Entender consultoria →',
+      'pil.s4.tag': '04 / saas · crm com ia',
+      'pil.s4.badge': 'Meta Business Partner',
+      'pil.s4.h3': 'Flowik CRM — Nosso SaaS de Vendas com IA',
+      'pil.s4.p': 'Um CRM automatizado feito para vender, qualificar leads em segundos, atender com agente de IA (incluindo transcrição de áudio no WhatsApp), agendar reuniões no Google Calendar e acompanhar o pós-atendimento 24h em 8 canais.',
+      'pil.s4.cta': 'Conhecer Flowik CRM →',
+      'crm.pill': 'nosso saas · flowik crm',
+      'crm.h2': 'Flowik CRM: qualifique, venda e <em>agende reuniões</em> no piloto automático.',
+      'crm.p': 'Criado pela própria Flowik e certificado como Meta Business Partner, nosso SaaS centraliza WhatsApp, Instagram, Facebook, Messenger, E-mail, Google Meu Negócio, Meta Ads e Telegram em um único painel com Agente de IA 24h.',
+      'crm.cta': 'Testar Flowik CRM (3 dias grátis) →',
+      'crm.f1.k': '01 · qualificação ia',
+      'crm.f1.t': 'Responde texto e áudio',
+      'crm.f1.d': 'Agente de IA ouve áudios no WhatsApp em segundos, entende o perfil do lead e classifica automaticamente no funil.',
+      'crm.f2.k': '02 · vendas 24h',
+      'crm.f2.t': 'Qualifica e vende',
+      'crm.f2.d': 'Consulta informações e estoque no Google Sheets, conduz a negociação e envia propostas prontas sem perder tempo.',
+      'crm.f3.k': '03 · agenda automática',
+      'crm.f3.t': 'Reuniões no Calendar',
+      'crm.f3.d': 'Quando o lead está pronto, a IA reserva o horário direto no seu Google Calendar e envia o convite automaticamente.',
+      'crm.f4.k': '04 · pós-atendimento',
+      'crm.f4.t': 'Histórico unificado',
+      'crm.f4.d': 'Acompanhamento completo em 8 canais: se o cliente mudar do Instagram para o WhatsApp, nada se perde.',
 
       // HOME — Glue (zero technical variables / zero finance titles)
       'glue.pill': 'no dia a dia',
@@ -457,6 +490,7 @@
       'diag.chk2': 'Site com IA integrada',
       'diag.chk3': 'Implementação / Consultoria',
       'diag.chk4': 'Ainda quero entender o melhor',
+      'diag.chkCrm': 'Flowik CRM (nosso SaaS com IA)',
       'diag.team': 'Tamanho da equipe',
       'diag.t1': '1 a 5 pessoas',
       'diag.t2': '6 a 20 pessoas',
@@ -696,7 +730,7 @@
       'ckp.cat1.h3': 'Cookies essenciais',
       'ckp.cat1.p': 'Necessários para o funcionamento básico do site, como lembrar seu idioma escolhido (PT/EN/ES), registrar sua decisão de privacidade e manter a estabilidade da navegação.',
       'ckp.cat2.h3': 'Análise e funil (Flowik CRM)',
-      'ckp.cat2.p': 'Permitem medir desempenho de campanhas, atribuir parâmetros UTM de origem e carregar o pixel da Flowik Automation para melhorar o atendimento comercial. Desativar não impede o uso do site.',
+      'ckp.cat2.p': 'Permitem ativar o script de coleta de dados e atribuição (Flowik CRM / pixel.js), medir desempenho de campanhas e registrar parâmetros UTM de origem para melhorar o atendimento comercial. Desativar não impede o uso do site.',
       'ckp.btnEssential': 'Apenas essenciais',
       'ckp.btnSave': 'Salvar preferências',
       'ckp.btnAccept': 'Aceitar todos',
@@ -786,6 +820,8 @@
       'nav.svc.web.sub': 'AI on-site to assist and qualify leads',
       'nav.svc.cons': 'AI Implementation',
       'nav.svc.cons.sub': 'Bottlenecks, automation & generative AI',
+      'nav.svc.crm': 'Flowik CRM',
+      'nav.svc.crm.sub': 'Our AI sales & lead qualification SaaS',
       'nav.how': 'How it works',
       'nav.customers': 'Customers',
       'nav.about': 'About us',
@@ -810,21 +846,31 @@
       'foot.cookies': 'Cookies',
       'foot.copy': '© 2026 Flowik Automation. All rights reserved.',
       'foot.made': 'Custom automation, websites & AI',
-      'aiw.tip': 'Flowik AI Assistant',
+      'aiw.tip': 'Ask Flowik AI',
       'aiw.title': 'Flowik AI',
       'aiw.status': 'online now',
-      'aiw.hello': 'Hi! I am the Flowik AI assistant. How can I help your business today?',
-      'aiw.q1': 'AI & n8n automation',
-      'aiw.q2': 'AI-powered websites',
-      'aiw.q3': 'Pricing & diagnosis',
-      'aiw.q4': 'Talk to the team',
+      'aiw.hello': 'Hi! I am the Flowik AI assistant. Ask me about automation, AI websites, our Flowik CRM SaaS, or book your free diagnosis right here.',
+      'aiw.q1': 'Flowik CRM (SaaS)',
+      'aiw.q2': 'AI & n8n automation',
+      'aiw.q3': 'AI-powered websites',
+      'aiw.q4': 'Book free diagnosis here',
       'aiw.a1': 'We automate WhatsApp support, sales, spreadsheets, and operations with n8n, APIs, and custom AI — without replacing the tools you already use.',
       'aiw.a2': 'We build fast, exclusive websites with a 24/7 integrated AI assistant that answers questions and qualifies leads for your sales team.',
       'aiw.a3': 'No rigid packages. We start with a free diagnosis to map your workflow and deliver a tailored proposal aligned with your real demand.',
-      'aiw.a4': 'Reach us directly at contact@flowik.com.br or book your free diagnosis in under a minute.',
-      'aiw.fallback': 'I can help with AI/n8n automation, smart websites, consulting, or quotes. For a tailored review, book your free diagnosis:',
-      'aiw.ph': 'Ask about automation, websites, or AI...',
+      'aiw.a4': 'Reach us directly at contact@flowik.com.br or start your free diagnosis right here in chat.',
+      'aiw.aCrm': 'Flowik CRM is our official SaaS (Meta Business Partner): an automated CRM with an AI Agent that transcribes WhatsApp voice notes, qualifies leads in seconds, closes sales, books Google Calendar meetings, checks Google Sheets, and runs 24/7 post-sales support across 8 channels.',
+      'aiw.ctaCrm': 'Explore Flowik CRM →',
+      'aiw.fallback': 'I can help with Flowik CRM (SaaS), n8n/API automation, AI websites, pricing, or book your free diagnosis right now.',
+      'aiw.ph': 'Ask about automation, CRM, or AI...',
       'aiw.cta': 'Book free diagnosis →',
+      'aiw.leadAskName': 'Awesome! Let us book your free diagnosis in 3 quick steps. First: what is your name?',
+      'aiw.leadAskContact': 'Nice to meet you, {name}! What is the best WhatsApp or email to reach you?',
+      'aiw.leadAskGoal': 'Got it! Briefly, what would you like to automate or explore (e.g., n8n, AI website, Flowik CRM)?',
+      'aiw.leadDone': 'Received, {name}! Your request has been sent to Flowik CRM. Our team will reply within 24 business hours.',
+      'aiw.leadErr': 'Could not send automatically right now — you can finish in 1 click on the diagnosis page or email contact@flowik.com.br.',
+      'aiw.leadPhName': 'Type your name...',
+      'aiw.leadPhContact': 'e.g. you@company.com or WhatsApp',
+      'aiw.leadPhGoal': 'e.g. Automate WhatsApp & try Flowik CRM',
 
       'cta.brandDesc': 'Automation, intelligent websites, and custom AI designed to grow your business without burning out your team.',
       'cta.touch': 'stay in touch',
@@ -892,8 +938,8 @@
       'fut.m3.p': 'is the projected gain for teams that remove manual rework through structured AI implementation.',
 
       'pil.pill': 'our services',
-      'pil.h2': 'Three ways to accelerate your <em>business.</em>',
-      'pil.sub': 'Start with one focus or combine all three in an exclusive project tailored to your company goals and budget.',
+      'pil.h2': 'Four ways to accelerate your <em>business.</em>',
+      'pil.sub': 'Pick a custom service, combine all three, or scale sales right away with Flowik CRM — our proprietary AI SaaS.',
       'pil.s1.tag': '01 / automation',
       'pil.s1.h3': 'AI Process Automation',
       'pil.s1.p': 'We take processes that are still heavily manual in your business and transform them end to end into automated flows powered by AI.',
@@ -906,6 +952,27 @@
       'pil.s3.h3': 'AI Implementation & Consulting',
       'pil.s3.p': 'We identify real bottlenecks across your company where process automation and generative AI unlock productivity and growth.',
       'pil.s3.cta': 'Explore implementation →',
+      'pil.s4.tag': '04 / saas · ai crm',
+      'pil.s4.badge': 'Meta Business Partner',
+      'pil.s4.h3': 'Flowik CRM — Our AI Sales SaaS',
+      'pil.s4.p': 'An automated CRM built to qualify leads in seconds, close sales, support customers with an AI agent (including WhatsApp audio transcription), book Google Calendar meetings, and run 24/7 post-sales follow-up across 8 channels.',
+      'pil.s4.cta': 'Explore Flowik CRM →',
+      'crm.pill': 'our saas · flowik crm',
+      'crm.h2': 'Flowik CRM: qualify, sell, and <em>book meetings</em> on autopilot.',
+      'crm.p': 'Built in-house by Flowik and recognized as a Meta Business Partner, our SaaS unifies WhatsApp, Instagram, Facebook, Messenger, Email, Google Business, Meta Ads, and Telegram in one workspace powered by a 24/7 AI Agent.',
+      'crm.cta': 'Try Flowik CRM (3 days free) →',
+      'crm.f1.k': '01 · ai qualification',
+      'crm.f1.t': 'Reads text & audio',
+      'crm.f1.d': 'The AI agent transcribes WhatsApp voice notes in seconds, scores buyer intent, and sorts leads in your pipeline.',
+      'crm.f2.k': '02 · 24/7 selling',
+      'crm.f2.t': 'Qualifies & closes',
+      'crm.f2.d': 'Checks live info and inventory in Google Sheets, guides conversations, and moves deals forward automatically.',
+      'crm.f3.k': '03 · smart scheduling',
+      'crm.f3.t': 'Google Calendar booking',
+      'crm.f3.d': 'When a lead is ready, the AI books directly onto your Google Calendar and sends the invite automatically.',
+      'crm.f4.k': '04 · post-sales care',
+      'crm.f4.t': 'Unified history',
+      'crm.f4.d': 'Seamless 8-channel continuity: if a client moves from Instagram to WhatsApp, the full context follows.',
 
       'glue.pill': 'everyday impact',
       'glue.h2': 'Less busywork. More <em>results.</em>',
@@ -1195,6 +1262,7 @@
       'diag.chk2': 'AI-Integrated Website',
       'diag.chk3': 'AI Implementation / Consulting',
       'diag.chk4': 'Not sure yet — advise me',
+      'diag.chkCrm': 'Flowik CRM (our AI SaaS)',
       'diag.team': 'Team size',
       'diag.t1': '1 to 5 people',
       'diag.t2': '6 to 20 people',
@@ -1431,7 +1499,7 @@
       'ckp.cat1.h3': 'Essential cookies',
       'ckp.cat1.p': 'Required for core site functionality such as remembering your language (PT/EN/ES), storing your privacy choice, and keeping navigation stable.',
       'ckp.cat2.h3': 'Analytics & funnel (Flowik CRM)',
-      'ckp.cat2.p': 'Help measure campaign performance, keep UTM attribution parameters, and load the Flowik Automation pixel to improve service. Disabling does not restrict site access.',
+      'ckp.cat2.p': 'Activate the Flowik CRM data-collection and attribution script (pixel.js), measure campaign performance, and preserve UTM parameters to improve service. Disabling does not restrict site access.',
       'ckp.btnEssential': 'Essential only',
       'ckp.btnSave': 'Save preferences',
       'ckp.btnAccept': 'Accept all',
@@ -1521,6 +1589,8 @@
       'nav.svc.web.sub': 'IA en la web para asistir y calificar leads',
       'nav.svc.cons': 'Implementación de IA',
       'nav.svc.cons.sub': 'Cuellos de botella, automatización e IA generativa',
+      'nav.svc.crm': 'Flowik CRM',
+      'nav.svc.crm.sub': 'Nuestro SaaS de ventas y calificación con IA',
       'nav.how': 'Cómo funciona',
       'nav.customers': 'Clientes',
       'nav.about': 'Nosotros',
@@ -1545,21 +1615,31 @@
       'foot.cookies': 'Cookies',
       'foot.copy': '© 2026 Flowik Automation. Todos los derechos reservados.',
       'foot.made': 'Automatización, sitios e IA a medida',
-      'aiw.tip': 'Asistente Flowik IA',
+      'aiw.tip': 'Hablar con Flowik AI',
       'aiw.title': 'Flowik AI',
       'aiw.status': 'en línea ahora',
-      'aiw.hello': '¡Hola! Soy el asistente de IA de Flowik. ¿Cómo puedo ayudar a tu empresa hoy?',
-      'aiw.q1': 'Automatización IA y n8n',
-      'aiw.q2': 'Sitios con IA integrada',
-      'aiw.q3': 'Presupuesto y diagnóstico',
-      'aiw.q4': 'Hablar con el equipo',
+      'aiw.hello': '¡Hola! Soy el asistente de IA de Flowik. Pregúntame sobre automatización, sitios con IA, nuestro SaaS Flowik CRM o agenda tu diagnóstico gratis aquí mismo.',
+      'aiw.q1': 'Flowik CRM (SaaS)',
+      'aiw.q2': 'Automatización IA y n8n',
+      'aiw.q3': 'Sitios con IA integrada',
+      'aiw.q4': 'Agendar diagnóstico aquí',
       'aiw.a1': 'Automatizamos atención en WhatsApp, ventas, hojas de cálculo y rutinas con n8n, APIs e IA a medida, sin cambiar tus herramientas actuales.',
       'aiw.a2': 'Creamos sitios exclusivos y rápidos con asistente de IA integrado 24/7 para responder dudas y calificar leads para tu equipo comercial.',
       'aiw.a3': 'No vendemos paquetes rígidos. Empezamos con un diagnóstico gratuito para entender tu operación y preparar una propuesta a medida.',
-      'aiw.a4': 'Puedes escribirnos a contact@flowik.com.br o agendar tu diagnóstico gratuito en menos de 1 minuto.',
-      'aiw.fallback': 'Puedo ayudarte con automatización IA/n8n, sitios inteligentes, consultoría o presupuestos. Para evaluar tu caso, agenda un diagnóstico gratis:',
-      'aiw.ph': 'Pregunta sobre automatización, sitios o IA...',
+      'aiw.a4': 'Puedes escribirnos a contact@flowik.com.br o iniciar tu diagnóstico gratuito conmigo aquí mismo.',
+      'aiw.aCrm': 'Flowik CRM es nuestro SaaS oficial (Meta Business Partner): un CRM automatizado con Agente de IA que transcribe audios de WhatsApp, califica leads en segundos, vende, agenda reuniones en Google Calendar, consulta Sheets y hace posventa 24/7 en 8 canales.',
+      'aiw.ctaCrm': 'Conocer Flowik CRM →',
+      'aiw.fallback': 'Puedo ayudarte con Flowik CRM (SaaS), automatización n8n/APIs, sitios con IA, presupuestos o agendar tu diagnóstico gratis ahora.',
+      'aiw.ph': 'Pregunta sobre automatización, CRM o IA...',
       'aiw.cta': 'Agendar diagnóstico gratis →',
+      'aiw.leadAskName': '¡Genial! Agendemos tu diagnóstico gratis en 3 pasos rápidos. Primero: ¿cuál es tu nombre?',
+      'aiw.leadAskContact': '¡Un gusto, {name}! ¿Cuál es tu mejor WhatsApp o correo para responderte?',
+      'aiw.leadAskGoal': '¡Anotado! En pocas palabras, ¿qué buscas automatizar o probar (ej.: n8n, sitio con IA, Flowik CRM)?',
+      'aiw.leadDone': '¡Recibido, {name}! Registramos tu solicitud en Flowik CRM. Te responderemos en hasta 24 horas hábiles.',
+      'aiw.leadErr': 'No pude enviarlo automáticamente ahora, pero puedes completar en 1 clic en el formulario o escribir a contact@flowik.com.br.',
+      'aiw.leadPhName': 'Escribe tu nombre...',
+      'aiw.leadPhContact': 'Ej.: tu@empresa.com o WhatsApp',
+      'aiw.leadPhGoal': 'Ej.: Automatizar WhatsApp y probar Flowik CRM',
 
       'cta.brandDesc': 'Automatización, sitios inteligentes e IA a medida para hacer crecer tu empresa sin sobrecargar a tu equipo.',
       'cta.touch': 'síguenos',
@@ -1627,8 +1707,8 @@
       'fut.m3.p': 'es la ganancia proyectada para equipos que eliminan retrabajo manual con implementación estructurada de IA.',
 
       'pil.pill': 'nuestros servicios',
-      'pil.h2': 'Tres soluciones para impulsar tu <em>negocio.</em>',
-      'pil.sub': 'Elige una línea o combina las tres en un proyecto exclusivo diseñado para la realidad y presupuesto de tu empresa.',
+      'pil.h2': 'Cuatro soluciones para impulsar tu <em>negocio.</em>',
+      'pil.sub': 'Elige una línea a medida, combínalas o acelera tus ventas con Flowik CRM — nuestro SaaS con IA.',
       'pil.s1.tag': '01 / automatización',
       'pil.s1.h3': 'Automatización de Procesos con IA',
       'pil.s1.p': 'Tomamos procesos que hoy siguen siendo muy manuales en tu empresa y los transformamos de punta a punta con inteligencia artificial.',
@@ -1641,6 +1721,27 @@
       'pil.s3.h3': 'Implementación y Consultoría de IA',
       'pil.s3.p': 'Identificamos los cuellos de botella reales donde encajan automatizaciones de procesos e IA generativa para impulsar tu productividad.',
       'pil.s3.cta': 'Ver implementación →',
+      'pil.s4.tag': '04 / saas · crm con ia',
+      'pil.s4.badge': 'Meta Business Partner',
+      'pil.s4.h3': 'Flowik CRM — Nuestro SaaS de Ventas con IA',
+      'pil.s4.p': 'Un CRM automatizado hecho para calificar leads en segundos, vender, atender con agente de IA (con transcripción de audio en WhatsApp), agendar reuniones en Google Calendar y gestionar posventa 24/7 en 8 canales.',
+      'pil.s4.cta': 'Conocer Flowik CRM →',
+      'crm.pill': 'nuestro saas · flowik crm',
+      'crm.h2': 'Flowik CRM: califica, vende y <em>agenda reuniones</em> en piloto automático.',
+      'crm.p': 'Creado por Flowik y reconocido como Meta Business Partner, nuestro SaaS une WhatsApp, Instagram, Facebook, Messenger, E-mail, Google Business, Meta Ads y Telegram en un solo panel con Agente de IA 24/7.',
+      'crm.cta': 'Probar Flowik CRM (3 días gratis) →',
+      'crm.f1.k': '01 · calificación ia',
+      'crm.f1.t': 'Entiende texto y audio',
+      'crm.f1.d': 'El agente de IA escucha audios en WhatsApp en segundos, evalúa intención y clasifica leads automáticamente.',
+      'crm.f2.k': '02 · ventas 24/7',
+      'crm.f2.t': 'Califica y cierra ventas',
+      'crm.f2.d': 'Consulta información en Google Sheets, guía la conversación y avanza oportunidades sin perder tiempo.',
+      'crm.f3.k': '03 · agenda inteligente',
+      'crm.f3.t': 'Reuniones en Calendar',
+      'crm.f3.d': 'Cuando el lead está listo, la IA reserva en tu Google Calendar y envía la invitación automáticamente.',
+      'crm.f4.k': '04 · posventa',
+      'crm.f4.t': 'Historial unificado',
+      'crm.f4.d': 'Continuidad en 8 canales: si el cliente pasa de Instagram a WhatsApp, nunca pierde el contexto.',
 
       'glue.pill': 'en el día a día',
       'glue.h2': 'Menos trabajo manual. Más <em>resultados.</em>',
@@ -1930,6 +2031,7 @@
       'diag.chk2': 'Sitio con IA integrada',
       'diag.chk3': 'Implementación / Consultoría',
       'diag.chk4': 'Aún no estoy seguro — asesórenme',
+      'diag.chkCrm': 'Flowik CRM (nuestro SaaS con IA)',
       'diag.team': 'Tamaño del equipo',
       'diag.t1': '1 a 5 personas',
       'diag.t2': '6 a 20 personas',
@@ -2166,7 +2268,7 @@
       'ckp.cat1.h3': 'Cookies esenciales',
       'ckp.cat1.p': 'Necesarias para el funcionamiento básico del sitio, como recordar tu idioma (PT/EN/ES), guardar tu decisión de privacidad y mantener la navegación estable.',
       'ckp.cat2.h3': 'Análisis y embudo (Flowik CRM)',
-      'ckp.cat2.p': 'Permiten medir campañas, conservar parámetros UTM y cargar el píxel de Flowik Automation para mejorar la atención. Desactivar no limita el acceso al sitio.',
+      'ckp.cat2.p': 'Activan el script de recopilación de datos y atribución (Flowik CRM / pixel.js), miden campañas y conservan parámetros UTM para mejorar la atención. Desactivar no limita el acceso al sitio.',
       'ckp.btnEssential': 'Solo esenciales',
       'ckp.btnSave': 'Guardar preferencias',
       'ckp.btnAccept': 'Aceptar todas',
@@ -2240,20 +2342,43 @@
   };
 
   const valid = ['pt', 'en', 'es'];
+  function detectBrowserLang() {
+    try {
+      const langs = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || ''];
+      for (const raw of langs) {
+        const l = String(raw || '').toLowerCase();
+        if (l.startsWith('pt')) return 'pt';
+        if (l.startsWith('es')) return 'es';
+        if (l.startsWith('en')) return 'en';
+      }
+    } catch (_) {}
+    return 'en';
+  }
   const params = new URLSearchParams(location.search);
   const urlLang = params.get('lang');
-  let storedLang = null;
-  try { storedLang = localStorage.getItem('flowik_lang'); } catch (_) {}
-  let cur = valid.includes(urlLang) ? urlLang : (valid.includes(storedLang) ? storedLang : 'pt');
+  let manualLang = null;
+  try { manualLang = localStorage.getItem('flowik_lang_manual'); } catch (_) {}
+  if (valid.includes(urlLang)) {
+    try { localStorage.setItem('flowik_lang_manual', urlLang); } catch (_) {}
+    manualLang = urlLang;
+  }
+  let cur = valid.includes(urlLang)
+    ? urlLang
+    : (valid.includes(manualLang) ? manualLang : detectBrowserLang());
 
   function t(key) {
     return (D[cur] && D[cur][key] !== undefined) ? D[cur][key] : (D.pt[key] !== undefined ? D.pt[key] : key);
   }
 
-  function apply(lang) {
-    if (!valid.includes(lang)) lang = 'pt';
+  function apply(lang, isManual = false) {
+    if (!valid.includes(lang)) lang = 'en';
     cur = lang;
-    try { localStorage.setItem('flowik_lang', cur); } catch (_) {}
+    try {
+      localStorage.setItem('flowik_lang', cur);
+      if (isManual) localStorage.setItem('flowik_lang_manual', cur);
+    } catch (_) {}
     document.documentElement.lang = cur === 'pt' ? 'pt-BR' : cur;
 
     const tk = document.body && document.body.dataset.titleKey;
@@ -2308,7 +2433,7 @@
     });
     sw.querySelectorAll('[data-set-lang]').forEach(b => {
       b.addEventListener('click', () => {
-        apply(b.getAttribute('data-set-lang'));
+        apply(b.getAttribute('data-set-lang'), true);
         sw.classList.remove('open');
         btn.setAttribute('aria-expanded', 'false');
       });
@@ -2327,7 +2452,7 @@
     });
   }
 
-  window.FlowikI18n = { t, getLang: () => cur, setLang: apply };
+  window.FlowikI18n = { t, getLang: () => cur, setLang: (l) => apply(l, true), detectBrowserLang };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => { wireSwitcher(); apply(cur); });

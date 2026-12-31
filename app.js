@@ -1238,7 +1238,7 @@
     const qs = new URLSearchParams(location.search);
     const qEmail = qs.get('email');
     const qSvc = qs.get('service');
-    const allowedSvcs = ['auto', 'web', 'cons', 'other'];
+    const allowedSvcs = ['auto', 'web', 'cons', 'crm', 'other'];
     const emailInp = $('#diagEmail');
     if (qEmail && emailInp) emailInp.value = qEmail.trim().slice(0, 254);
     if (qSvc && allowedSvcs.includes(qSvc)) {
@@ -1438,7 +1438,7 @@
   }
 
   /* =========================================================
-     18. FLOATING AI ASSISTANT WIDGET (All Pages)
+     18. FLOATING AI ASSISTANT WIDGET WITH MASCOT (All Pages)
      ========================================================= */
   function initAiWidget() {
     if (document.getElementById('aiFab')) return;
@@ -1449,7 +1449,7 @@
       `<span class="ai-fab-tip" id="aiFabTip"></span>` +
       `<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPop">` +
       `<span class="ai-fab-dot" aria-hidden="true"></span>` +
-      `<svg class="ai-ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg>` +
+      `<span class="ai-mascot-frame"><img class="ai-mascot-img" src="mascote-flowik.png?v=13" alt="Flowik AI" width="58" height="58" decoding="async"></span>` +
       `<svg class="ai-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
       `</button>`;
 
@@ -1460,7 +1460,7 @@
     pop.innerHTML =
       `<div class="ai-pop-head">` +
       `<div class="ai-pop-id">` +
-      `<span class="ai-pop-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3z"/></svg></span>` +
+      `<span class="ai-pop-orb" aria-hidden="true"><img src="mascote-flowik.png?v=13" alt="Flowik AI" width="38" height="38" decoding="async"></span>` +
       `<div><b id="aiTitle"></b><small><i></i><span id="aiStatus"></span></small></div>` +
       `</div>` +
       `<button type="button" class="ai-pop-x" id="aiClose" aria-label="Close">` +
@@ -1489,48 +1489,139 @@
     const titleEl = document.getElementById('aiTitle');
     const statusEl = document.getElementById('aiStatus');
     let initialized = false;
+    let leadStep = 0; // 0 = idle, 1 = name, 2 = contact, 3 = goal
+    const leadData = { name: '', contact: '', goal: '' };
 
-    function addMsg(role, text, withCta = false) {
+    function addMsg(role, text, actions = null) {
       const div = document.createElement('div');
       div.className = `ai-pop-msg ${role}`;
       div.textContent = text;
-      if (withCta) {
-        const br = document.createElement('br');
-        const link = document.createElement('a');
-        link.href = 'diagnosis.html';
-        link.textContent = tr('aiw.cta', 'Agendar diagnóstico grátis →');
-        div.appendChild(br);
-        div.appendChild(link);
+      if (Array.isArray(actions) && actions.length) {
+        const box = document.createElement('div');
+        box.className = 'ai-pop-actions';
+        actions.forEach(a => {
+          const link = document.createElement('a');
+          link.href = a.href;
+          link.textContent = a.label;
+          if (a.ext) {
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+          }
+          if (a.sec) link.className = 'sec';
+          box.appendChild(link);
+        });
+        div.appendChild(box);
       }
       feed.appendChild(div);
       feed.scrollTop = feed.scrollHeight;
     }
 
+    function replyWithTyping(text, actions = null, delay = 360) {
+      const ty = document.createElement('div');
+      ty.className = 'ai-pop-typing';
+      ty.innerHTML = '<i></i><i></i><i></i>';
+      feed.appendChild(ty);
+      feed.scrollTop = feed.scrollHeight;
+      setTimeout(() => {
+        ty.remove();
+        addMsg('bot', text, actions);
+      }, delay);
+    }
+
+    function startLeadFlow() {
+      leadStep = 1;
+      leadData.name = '';
+      leadData.contact = '';
+      leadData.goal = '';
+      inputEl.placeholder = tr('aiw.leadPhName', 'Digite seu nome...');
+      replyWithTyping(tr('aiw.leadAskName', 'Vamos agendar seu diagnóstico gratuito! Qual é o seu nome?'));
+    }
+
+    function diagActions() {
+      return [
+        { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), href: 'diagnosis.html' }
+      ];
+    }
+
+    function crmActions() {
+      return [
+        { label: tr('aiw.ctaCrm', 'Conhecer Flowik CRM →'), href: 'https://flowik.online/?landing=1', ext: true },
+        { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), href: 'diagnosis.html', sec: true }
+      ];
+    }
+
+    function handleLeadInput(val) {
+      if (leadStep === 1) {
+        leadData.name = val.slice(0, 100);
+        leadStep = 2;
+        inputEl.placeholder = tr('aiw.leadPhContact', 'WhatsApp ou e-mail');
+        replyWithTyping(tr('aiw.leadAskContact', 'Prazer, {name}! Qual é o seu melhor WhatsApp ou e-mail?').replace('{name}', leadData.name));
+        return;
+      }
+      if (leadStep === 2) {
+        leadData.contact = val.slice(0, 160);
+        leadStep = 3;
+        inputEl.placeholder = tr('aiw.leadPhGoal', 'Ex.: Automação n8n, site ou Flowik CRM');
+        replyWithTyping(tr('aiw.leadAskGoal', 'Anotado! O que você gostaria de automatizar ou explorar?'));
+        return;
+      }
+      if (leadStep === 3) {
+        leadData.goal = val.slice(0, 260);
+        leadStep = 0;
+        inputEl.placeholder = tr('aiw.ph', 'Pergunte sobre automação, CRM ou IA...');
+        const isEmail = leadData.contact.includes('@');
+        const payload = {
+          lead_nome: leadData.name,
+          lead_email: isEmail ? leadData.contact : '',
+          lead_telefone: isEmail ? '' : leadData.contact,
+          lead_mensagem: leadData.goal,
+          lead_origem: 'ai_assistant'
+        };
+        const sender = window.FlowikCRM && typeof window.FlowikCRM.trackLead === 'function'
+          ? window.FlowikCRM.trackLead(payload)
+          : Promise.resolve({ ok: false });
+        const ty = document.createElement('div');
+        ty.className = 'ai-pop-typing';
+        ty.innerHTML = '<i></i><i></i><i></i>';
+        feed.appendChild(ty);
+        feed.scrollTop = feed.scrollHeight;
+        Promise.resolve(sender).then(res => {
+          ty.remove();
+          if (res && res.ok) {
+            addMsg('bot', tr('aiw.leadDone', 'Recebido, {name}!').replace('{name}', leadData.name), crmActions());
+          } else {
+            addMsg('bot', tr('aiw.leadErr', 'Finalize no formulário abaixo ou escreva para contact@flowik.com.br.'), diagActions());
+          }
+        });
+      }
+    }
+
     function renderLabels() {
-      tipEl.textContent = tr('aiw.tip', 'Assistente Flowik IA');
-      fab.setAttribute('aria-label', tr('aiw.tip', 'Assistente Flowik IA'));
+      tipEl.textContent = tr('aiw.tip', 'Falar com Flowik AI');
+      fab.setAttribute('aria-label', tr('aiw.tip', 'Falar com Flowik AI'));
       titleEl.textContent = tr('aiw.title', 'Flowik AI');
       statusEl.textContent = tr('aiw.status', 'online agora');
-      inputEl.placeholder = tr('aiw.ph', 'Pergunte sobre automação, sites ou IA...');
+      if (leadStep === 0) inputEl.placeholder = tr('aiw.ph', 'Pergunte sobre automação, CRM ou IA...');
       chips.innerHTML = '';
       [
-        ['aiw.q1', 'aiw.a1', false],
-        ['aiw.q2', 'aiw.a2', false],
-        ['aiw.q3', 'aiw.a3', true],
-        ['aiw.q4', 'aiw.a4', true]
-      ].forEach(([qKey, aKey, withCta]) => {
+        { key: 'aiw.q1', run: () => replyWithTyping(tr('aiw.aCrm', ''), crmActions()) },
+        { key: 'aiw.q2', run: () => replyWithTyping(tr('aiw.a1', ''), diagActions()) },
+        { key: 'aiw.q3', run: () => replyWithTyping(tr('aiw.a2', ''), diagActions()) },
+        { key: 'aiw.q4', run: () => startLeadFlow() }
+      ].forEach(item => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.textContent = tr(qKey, qKey);
+        b.textContent = tr(item.key, item.key);
         b.addEventListener('click', () => {
+          leadStep = 0;
           addMsg('usr', b.textContent);
-          setTimeout(() => addMsg('bot', tr(aKey, ''), withCta), 320);
+          item.run();
         });
         chips.appendChild(b);
       });
       if (!initialized) {
         initialized = true;
-        addMsg('bot', tr('aiw.hello', 'Olá! Sou o assistente de IA da Flowik. Como posso ajudar sua empresa hoje?'));
+        addMsg('bot', tr('aiw.hello', 'Olá! Sou o assistente de IA da Flowik.'));
       }
     }
 
@@ -1544,11 +1635,25 @@
 
     function answerFor(q) {
       const s = q.toLowerCase();
-      if (/n8n|auto|fluxo|workflow|whatsapp|api|integra/.test(s)) return [tr('aiw.a1', ''), true];
-      if (/site|web|landing|p[aá]gina|pagina/.test(s)) return [tr('aiw.a2', ''), true];
-      if (/pre[cç]o|valor|or[cç]amento|quanto|custa|price|cost|quote|presupuesto|diag/.test(s)) return [tr('aiw.a3', ''), true];
-      if (/contato|email|e-mail|falar|equipe|instagram|linkedin|contact|team|hablar/.test(s)) return [tr('aiw.a4', ''), true];
-      return [tr('aiw.fallback', ''), true];
+      if (/crm|saas|meta|calendar|agenda|p[oó]s[- ]?atendimento|funil|pipeline|flowik\.online|audio|áudio|voz/.test(s)) {
+        return { text: tr('aiw.aCrm', ''), actions: crmActions() };
+      }
+      if (/n8n|auto|fluxo|workflow|whatsapp|api|integra/.test(s)) {
+        return { text: tr('aiw.a1', ''), actions: diagActions() };
+      }
+      if (/site|web|landing|p[aá]gina|pagina/.test(s)) {
+        return { text: tr('aiw.a2', ''), actions: diagActions() };
+      }
+      if (/pre[cç]o|valor|or[cç]amento|quanto|custa|price|cost|quote|presupuesto/.test(s)) {
+        return { text: tr('aiw.a3', ''), actions: diagActions() };
+      }
+      if (/agendar|marcar|quero|book|schedule|demo|reuni[aã]o|diag/.test(s)) {
+        return { lead: true };
+      }
+      if (/contato|email|e-mail|falar|equipe|instagram|linkedin|contact|team|hablar/.test(s)) {
+        return { text: tr('aiw.a4', ''), actions: diagActions() };
+      }
+      return { text: tr('aiw.fallback', ''), actions: crmActions() };
     }
 
     fab.addEventListener('click', () => setOpen(!pop.classList.contains('open')));
@@ -1563,8 +1668,13 @@
       if (!val) return;
       inputEl.value = '';
       addMsg('usr', val);
-      const [reply, withCta] = answerFor(val);
-      setTimeout(() => addMsg('bot', reply, withCta), 360);
+      if (leadStep > 0) {
+        handleLeadInput(val);
+        return;
+      }
+      const res = answerFor(val);
+      if (res.lead) startLeadFlow();
+      else replyWithTyping(res.text, res.actions);
     });
 
     renderLabels();
@@ -1573,7 +1683,7 @@
     setTimeout(() => {
       if (!pop.classList.contains('open')) {
         wrap.classList.add('pulse');
-        setTimeout(() => wrap.classList.remove('pulse'), 4500);
+        setTimeout(() => wrap.classList.remove('pulse'), 4800);
       }
     }, 1800);
   }

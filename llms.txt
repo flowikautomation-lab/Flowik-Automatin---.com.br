@@ -18,6 +18,8 @@
    High-converting, mobile-first websites with integrated AI assistants that answer questions, qualify leads 24/7, and hand ready-to-close contacts to sales teams.
 3. **Implementação e Consultoria de IA** — https://flowik.online/consultoria-ia
    Diagnostic mapping, practical AI adoption roadmaps, governance/privacy rules, internal assistants, and hands-on team training.
+4. **Flowik CRM (Proprietary AI SaaS)** — https://flowik.online/?landing=1
+   Meta Business Partner CRM powered by a 24/7 AI Agent that transcribes WhatsApp audio messages, qualifies leads in seconds, checks live info in Google Sheets, closes sales, books meetings directly on Google Calendar, and manages post-sales support across 8 unified channels (WhatsApp, Instagram, Facebook, Messenger, Email, Google Business, Meta Ads, Telegram).
 
 ## Key Routes
 - Home: https://flowik.online/

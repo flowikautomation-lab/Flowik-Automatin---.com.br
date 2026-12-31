@@ -46,6 +46,7 @@
 
   let pixelLoaded = false;
   let purchaseSent = false;
+  let pageViewSent = false;
   let bannerEl = null;
   let savedMsgTimer = 0;
   const pendingEvents = [];
@@ -193,7 +194,7 @@
       if (options.queueUntilConsent) {
         pendingEvents.push({ eventName, extraData });
       }
-      return false;
+      return Promise.resolve({ ok: false, skipped: true });
     }
 
     const payload = Object.assign(
@@ -208,7 +209,7 @@
     );
 
     try {
-      fetch(EVENTS_URL, {
+      return fetch(EVENTS_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -216,9 +217,10 @@
         },
         body: JSON.stringify(payload),
         keepalive: true
-      }).catch(() => { /* silently ignore network errors so UX never stalls */ });
-    } catch (_) { /* never throw */ }
-    return true;
+      }).then(res => ({ ok: !!res.ok, status: res.status })).catch(() => ({ ok: false, status: 0 }));
+    } catch (_) {
+      return Promise.resolve({ ok: false, status: 0 });
+    }
   }
 
   function flushPendingEvents() {
@@ -231,25 +233,25 @@
   /* ---------- Cookie Consent Banner (PT / EN / ES) ---------- */
   const COPY = {
     pt: {
-      pill: 'cookies · lgpd',
+      pill: 'cookies · coleta de dados',
       title: 'Sua privacidade em primeiro lugar',
-      text: 'Usamos cookies essenciais para manter o site funcionando e, com sua permissão, cookies de análise (Flowik CRM) para entender sua jornada.',
+      text: 'Usamos cookies essenciais e, ao aceitar, você autoriza também o script de coleta de dados e atribuição (Flowik CRM) para melhorar seu atendimento e campanhas.',
       manage: 'Personalizar',
       accept: 'Aceitar todos',
       decline: 'Apenas essenciais'
     },
     en: {
-      pill: 'cookies · privacy',
+      pill: 'cookies · data collection',
       title: 'Your privacy comes first',
-      text: 'We use essential cookies to run this site and, with your permission, analytics cookies (Flowik CRM) to understand your journey.',
+      text: 'We use essential cookies and, by accepting, you also authorize the Flowik CRM data-collection and attribution script to improve support and campaigns.',
       manage: 'Customize',
       accept: 'Accept all',
       decline: 'Essential only'
     },
     es: {
-      pill: 'cookies · privacidad',
+      pill: 'cookies · recopilación',
       title: 'Tu privacidad primero',
-      text: 'Usamos cookies esenciales para el funcionamiento del sitio y, con tu permiso, cookies de análisis (Flowik CRM) para entender tu recorrido.',
+      text: 'Usamos cookies esenciales y, al aceptar, también autorizas el script de recopilación de datos y atribución (Flowik CRM) para mejorar la atención y campañas.',
       manage: 'Personalizar',
       accept: 'Aceptar todas',
       decline: 'Solo esenciales'
@@ -319,6 +321,10 @@
       }
       safeSet(localStorage, VISITOR_KEY, getVisitorId());
       loadPixel();
+      if (!pageViewSent) {
+        pageViewSent = true;
+        sendEvent('page_view', {}, { requireConsent: true });
+      }
       flushPendingEvents();
     } else {
       safeRemove(localStorage, UTM_STORAGE_KEY);
@@ -400,10 +406,14 @@
   const NAME_SELS = ['#diagName', '[name="name"]', '[name="nome"]'];
   const PHONE_SELS = ['#diagPhone', '[name="phone"]', '[name="telefone"]', '[name="whatsapp"]'];
   const EMAIL_SELS = ['#diagEmail', '[name="email"]', 'input[type="email"]'];
+  const COMPANY_SELS = ['#diagCompany', '[name="company"]', '[name="empresa"]'];
+  const TEAM_SELS = ['#diagTeam', '[name="team"]', '[name="equipe"]'];
+  const MSG_SELS = ['#diagMsg', '[name="message"]', '[name="mensagem"]'];
 
   document.addEventListener('submit', event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
+    if (form.id === 'aiForm') return; // handled by AI assistant widget
     injectUtmsIntoForm(form);
     if (
       hasAnyField(form, NAME_SELS) ||
@@ -413,11 +423,17 @@
       const lead_nome = extractField(form, NAME_SELS);
       const lead_telefone = extractField(form, PHONE_SELS);
       const lead_email = extractField(form, EMAIL_SELS);
-      sendEvent(
-        'lead_form',
-        { lead_nome, lead_telefone, lead_email },
-        { requireConsent: false }
-      );
+      const lead_empresa = extractField(form, COMPANY_SELS);
+      const lead_equipe = extractField(form, TEAM_SELS);
+      const lead_mensagem = extractField(form, MSG_SELS);
+      const checkedSvcs = [...form.querySelectorAll('input[name="service"]:checked')].map(el => el.value).filter(Boolean);
+      const lead_servicos = checkedSvcs.join(', ');
+      const payload = { lead_nome, lead_telefone, lead_email, lead_origem: form.id === 'diagForm' ? 'diagnosis_form' : 'web_form' };
+      if (lead_empresa) payload.lead_empresa = lead_empresa;
+      if (lead_equipe) payload.lead_equipe = lead_equipe;
+      if (lead_servicos) payload.lead_servicos = lead_servicos;
+      if (lead_mensagem) payload.lead_mensagem = lead_mensagem;
+      sendEvent('lead_form', payload, { requireConsent: false });
     }
   }, true);
 
