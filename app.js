@@ -1438,7 +1438,7 @@
   }
 
   /* =========================================================
-     18. FLOATING AI ASSISTANT WIDGET WITH MASCOT (All Pages)
+     18. FLOATING AI ASSISTANT WIDGET — FLOWY AI (All Pages)
      ========================================================= */
   function initAiWidget() {
     if (document.getElementById('aiFab')) return;
@@ -1449,50 +1449,106 @@
       `<span class="ai-fab-tip" id="aiFabTip"></span>` +
       `<button type="button" class="ai-fab" id="aiFab" aria-expanded="false" aria-controls="aiPop">` +
       `<span class="ai-fab-dot" aria-hidden="true"></span>` +
-      `<span class="ai-mascot-frame"><img class="ai-mascot-img" src="mascote-flowik.png?v=13" alt="Flowik AI" width="58" height="58" decoding="async"></span>` +
+      `<span class="ai-mascot-frame"><img class="ai-mascot-img" src="mascote-flowik.png?v=14" alt="Flowy AI" width="46" height="46" decoding="async"></span>` +
       `<svg class="ai-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
       `</button>`;
 
     const pop = document.createElement('aside');
     pop.className = 'ai-pop';
     pop.id = 'aiPop';
-    pop.setAttribute('aria-label', 'Flowik AI Assistant');
+    pop.setAttribute('aria-label', 'Flowy AI');
     pop.innerHTML =
       `<div class="ai-pop-head">` +
-      `<div class="ai-pop-id">` +
-      `<span class="ai-pop-orb" aria-hidden="true"><img src="mascote-flowik.png?v=13" alt="Flowik AI" width="38" height="38" decoding="async"></span>` +
-      `<div><b id="aiTitle"></b><small><i></i><span id="aiStatus"></span></small></div>` +
-      `</div>` +
+      `<div class="ai-pop-id"><span class="ai-head-dot" aria-hidden="true"></span><b id="aiTitle"></b><small id="aiStatus"></small></div>` +
+      `<div class="ai-head-btns">` +
+      `<button type="button" class="ai-pop-x" id="aiExpand" aria-label="Expand">` +
+      `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>` +
+      `</button>` +
       `<button type="button" class="ai-pop-x" id="aiClose" aria-label="Close">` +
       `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>` +
       `</button>` +
+      `</div></div>` +
+      `<div class="ai-tabs" role="tablist">` +
+      `<button type="button" class="ai-tab active" id="aiTabAsk" role="tab" aria-selected="true">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2a2 2 0 0 0 1.2 1.2L20.2 11l-5.2 1.8a2 2 0 0 0-1.2 1.2L12 19.2l-1.8-5.2a2 2 0 0 0-1.2-1.2L3.8 11l5.2-1.8a2 2 0 0 0 1.2-1.2z"/></svg>` +
+      `<span id="aiTabAskLbl"></span></button>` +
+      `<button type="button" class="ai-tab" id="aiTabBook" role="tab" aria-selected="false">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>` +
+      `<span id="aiTabBookLbl"></span></button>` +
       `</div>` +
-      `<div class="ai-pop-feed" id="aiFeed"></div>` +
-      `<div class="ai-pop-chips" id="aiChips"></div>` +
+      `<div class="ai-pane" id="aiAskPane">` +
+      `<div class="ai-welcome" id="aiWelcome">` +
+      `<div class="ai-hero-row">` +
+      `<div><span class="ai-eyebrow" id="aiEyebrow"></span><h3 id="aiHeroH3"></h3><p id="aiHeroSub"></p></div>` +
+      `<div class="ai-hero-mascot"><img src="mascote-flowik.png?v=14" alt="Flowy AI" width="90" height="90" decoding="async"></div>` +
+      `</div>` +
+      `<div class="ai-prompt-list" id="aiPrompts"></div>` +
+      `</div>` +
+      `<div class="ai-feed-bar" id="aiFeedBar" hidden><button type="button" class="ai-back-btn" id="aiBackBtn"></button></div>` +
+      `<div class="ai-pop-feed" id="aiFeed" hidden></div>` +
       `<form class="ai-pop-form" id="aiForm" autocomplete="off">` +
       `<input type="text" id="aiInput" maxlength="260">` +
       `<button type="submit" class="ai-pop-send" aria-label="Send">` +
-      `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>` +
-      `</button>` +
-      `</form>`;
+      `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>` +
+      `</button></form></div>` +
+      `<div class="ai-pane" id="aiBookPane" hidden>` +
+      `<div class="ai-book-pane">` +
+      `<p class="ai-book-sub" id="aiBookSub"></p>` +
+      `<form id="aiBookForm" autocomplete="on" style="display:flex;flex-direction:column;gap:10px">` +
+      `<div class="ai-book-field"><label for="aiBName" id="aiBNameLbl"></label><input id="aiBName" type="text" required maxlength="100"></div>` +
+      `<div class="ai-book-field"><label for="aiBContact" id="aiBContactLbl"></label><input id="aiBContact" type="text" required maxlength="160"></div>` +
+      `<div class="ai-book-field"><label for="aiBSvc" id="aiBSvcLbl"></label><select id="aiBSvc"></select></div>` +
+      `<div class="ai-book-field"><label for="aiBGoal" id="aiBGoalLbl"></label><textarea id="aiBGoal" maxlength="260"></textarea></div>` +
+      `<button type="submit" class="btn lime sm wide" id="aiBSubmit"></button>` +
+      `</form>` +
+      `<div class="ai-book-ok" id="aiBookOk" hidden><strong id="aiBookOkTitle"></strong><span id="aiBookOkText"></span><button type="button" class="btn ghost sm" id="aiBookNew"></button></div>` +
+      `</div></div>`;
 
     document.body.appendChild(wrap);
     document.body.appendChild(pop);
 
     const fab = document.getElementById('aiFab');
+    const expandBtn = document.getElementById('aiExpand');
     const closeBtn = document.getElementById('aiClose');
+    const tabAsk = document.getElementById('aiTabAsk');
+    const tabBook = document.getElementById('aiTabBook');
+    const askPane = document.getElementById('aiAskPane');
+    const bookPane = document.getElementById('aiBookPane');
+    const welcome = document.getElementById('aiWelcome');
+    const feedBar = document.getElementById('aiFeedBar');
+    const backBtn = document.getElementById('aiBackBtn');
     const feed = document.getElementById('aiFeed');
-    const chips = document.getElementById('aiChips');
+    const promptsBox = document.getElementById('aiPrompts');
     const formEl = document.getElementById('aiForm');
     const inputEl = document.getElementById('aiInput');
+    const bookForm = document.getElementById('aiBookForm');
+    const bookOk = document.getElementById('aiBookOk');
     const tipEl = document.getElementById('aiFabTip');
-    const titleEl = document.getElementById('aiTitle');
-    const statusEl = document.getElementById('aiStatus');
-    let initialized = false;
-    let leadStep = 0; // 0 = idle, 1 = name, 2 = contact, 3 = goal
-    const leadData = { name: '', contact: '', goal: '' };
+
+    function setTab(mode) {
+      const isBook = mode === 'book';
+      tabAsk.classList.toggle('active', !isBook);
+      tabAsk.setAttribute('aria-selected', String(!isBook));
+      tabBook.classList.toggle('active', isBook);
+      tabBook.setAttribute('aria-selected', String(isBook));
+      askPane.hidden = isBook;
+      bookPane.hidden = !isBook;
+    }
+
+    function showChatMode() {
+      welcome.hidden = true;
+      feedBar.hidden = false;
+      feed.hidden = false;
+    }
+
+    function showWelcomeMode() {
+      welcome.hidden = false;
+      feedBar.hidden = true;
+      feed.hidden = true;
+    }
 
     function addMsg(role, text, actions = null) {
+      showChatMode();
       const div = document.createElement('div');
       div.className = `ai-pop-msg ${role}`;
       div.textContent = text;
@@ -1500,15 +1556,21 @@
         const box = document.createElement('div');
         box.className = 'ai-pop-actions';
         actions.forEach(a => {
-          const link = document.createElement('a');
-          link.href = a.href;
-          link.textContent = a.label;
-          if (a.ext) {
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
+          if (a.onClick) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn lime sm';
+            btn.textContent = a.label;
+            btn.addEventListener('click', a.onClick);
+            box.appendChild(btn);
+          } else {
+            const link = document.createElement('a');
+            link.href = a.href;
+            link.textContent = a.label;
+            if (a.ext) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+            if (a.sec) link.className = 'sec';
+            box.appendChild(link);
           }
-          if (a.sec) link.className = 'sec';
-          box.appendChild(link);
         });
         div.appendChild(box);
       }
@@ -1516,7 +1578,8 @@
       feed.scrollTop = feed.scrollHeight;
     }
 
-    function replyWithTyping(text, actions = null, delay = 360) {
+    function replyWithTyping(text, actions = null, delay = 340) {
+      showChatMode();
       const ty = document.createElement('div');
       ty.className = 'ai-pop-typing';
       ty.innerHTML = '<i></i><i></i><i></i>';
@@ -1528,110 +1591,13 @@
       }, delay);
     }
 
-    function startLeadFlow() {
-      leadStep = 1;
-      leadData.name = '';
-      leadData.contact = '';
-      leadData.goal = '';
-      inputEl.placeholder = tr('aiw.leadPhName', 'Digite seu nome...');
-      replyWithTyping(tr('aiw.leadAskName', 'Vamos agendar seu diagnóstico gratuito! Qual é o seu nome?'));
-    }
-
-    function diagActions() {
-      return [
-        { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), href: 'diagnosis.html' }
-      ];
-    }
-
-    function crmActions() {
-      return [
-        { label: tr('aiw.ctaCrm', 'Conhecer Flowik CRM →'), href: 'https://flowik.online/?landing=1', ext: true },
-        { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), href: 'diagnosis.html', sec: true }
-      ];
-    }
-
-    function handleLeadInput(val) {
-      if (leadStep === 1) {
-        leadData.name = val.slice(0, 100);
-        leadStep = 2;
-        inputEl.placeholder = tr('aiw.leadPhContact', 'WhatsApp ou e-mail');
-        replyWithTyping(tr('aiw.leadAskContact', 'Prazer, {name}! Qual é o seu melhor WhatsApp ou e-mail?').replace('{name}', leadData.name));
-        return;
-      }
-      if (leadStep === 2) {
-        leadData.contact = val.slice(0, 160);
-        leadStep = 3;
-        inputEl.placeholder = tr('aiw.leadPhGoal', 'Ex.: Automação n8n, site ou Flowik CRM');
-        replyWithTyping(tr('aiw.leadAskGoal', 'Anotado! O que você gostaria de automatizar ou explorar?'));
-        return;
-      }
-      if (leadStep === 3) {
-        leadData.goal = val.slice(0, 260);
-        leadStep = 0;
-        inputEl.placeholder = tr('aiw.ph', 'Pergunte sobre automação, CRM ou IA...');
-        const isEmail = leadData.contact.includes('@');
-        const payload = {
-          lead_nome: leadData.name,
-          lead_email: isEmail ? leadData.contact : '',
-          lead_telefone: isEmail ? '' : leadData.contact,
-          lead_mensagem: leadData.goal,
-          lead_origem: 'ai_assistant'
-        };
-        const sender = window.FlowikCRM && typeof window.FlowikCRM.trackLead === 'function'
-          ? window.FlowikCRM.trackLead(payload)
-          : Promise.resolve({ ok: false });
-        const ty = document.createElement('div');
-        ty.className = 'ai-pop-typing';
-        ty.innerHTML = '<i></i><i></i><i></i>';
-        feed.appendChild(ty);
-        feed.scrollTop = feed.scrollHeight;
-        Promise.resolve(sender).then(res => {
-          ty.remove();
-          if (res && res.ok) {
-            addMsg('bot', tr('aiw.leadDone', 'Recebido, {name}!').replace('{name}', leadData.name), crmActions());
-          } else {
-            addMsg('bot', tr('aiw.leadErr', 'Finalize no formulário abaixo ou escreva para contact@flowik.com.br.'), diagActions());
-          }
-        });
-      }
-    }
-
-    function renderLabels() {
-      tipEl.textContent = tr('aiw.tip', 'Falar com Flowik AI');
-      fab.setAttribute('aria-label', tr('aiw.tip', 'Falar com Flowik AI'));
-      titleEl.textContent = tr('aiw.title', 'Flowik AI');
-      statusEl.textContent = tr('aiw.status', 'online agora');
-      if (leadStep === 0) inputEl.placeholder = tr('aiw.ph', 'Pergunte sobre automação, CRM ou IA...');
-      chips.innerHTML = '';
-      [
-        { key: 'aiw.q1', run: () => replyWithTyping(tr('aiw.aCrm', ''), crmActions()) },
-        { key: 'aiw.q2', run: () => replyWithTyping(tr('aiw.a1', ''), diagActions()) },
-        { key: 'aiw.q3', run: () => replyWithTyping(tr('aiw.a2', ''), diagActions()) },
-        { key: 'aiw.q4', run: () => startLeadFlow() }
-      ].forEach(item => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.textContent = tr(item.key, item.key);
-        b.addEventListener('click', () => {
-          leadStep = 0;
-          addMsg('usr', b.textContent);
-          item.run();
-        });
-        chips.appendChild(b);
-      });
-      if (!initialized) {
-        initialized = true;
-        addMsg('bot', tr('aiw.hello', 'Olá! Sou o assistente de IA da Flowik.'));
-      }
-    }
-
-    function setOpen(next) {
-      pop.classList.toggle('open', next);
-      fab.classList.toggle('open', next);
-      fab.setAttribute('aria-expanded', String(next));
-      wrap.classList.remove('pulse');
-      if (next) setTimeout(() => inputEl.focus(), 180);
-    }
+    const diagActions = () => [
+      { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), onClick: () => setTab('book') }
+    ];
+    const crmActions = () => [
+      { label: tr('aiw.ctaCrm', 'Conhecer Flowik CRM →'), href: 'https://flowik.online/?landing=1', ext: true },
+      { label: tr('aiw.cta', 'Agendar diagnóstico grátis →'), onClick: () => setTab('book') }
+    ];
 
     function answerFor(q) {
       const s = q.toLowerCase();
@@ -1647,8 +1613,9 @@
       if (/pre[cç]o|valor|or[cç]amento|quanto|custa|price|cost|quote|presupuesto/.test(s)) {
         return { text: tr('aiw.a3', ''), actions: diagActions() };
       }
-      if (/agendar|marcar|quero|book|schedule|demo|reuni[aã]o|diag/.test(s)) {
-        return { lead: true };
+      if (/agendar|marcar|book|schedule|demo|reuni[aã]o|diag/.test(s)) {
+        setTab('book');
+        return null;
       }
       if (/contato|email|e-mail|falar|equipe|instagram|linkedin|contact|team|hablar/.test(s)) {
         return { text: tr('aiw.a4', ''), actions: diagActions() };
@@ -1656,8 +1623,77 @@
       return { text: tr('aiw.fallback', ''), actions: crmActions() };
     }
 
+    function renderLabels() {
+      tipEl.textContent = tr('aiw.tip', 'Falar com Flowy AI');
+      fab.setAttribute('aria-label', tr('aiw.tip', 'Falar com Flowy AI'));
+      document.getElementById('aiTitle').textContent = tr('aiw.title', 'Flowy AI');
+      document.getElementById('aiStatus').textContent = tr('aiw.status', 'Assistente Flowik');
+      document.getElementById('aiTabAskLbl').textContent = tr('aiw.tabAsk', 'Tirar dúvidas');
+      document.getElementById('aiTabBookLbl').textContent = tr('aiw.tabBook', 'Agendar diagnóstico');
+      document.getElementById('aiEyebrow').textContent = tr('aiw.eyebrow', 'Powered by Flowy AI');
+      document.getElementById('aiHeroH3').textContent = tr('aiw.heroH3', 'Como posso te ajudar hoje?');
+      document.getElementById('aiHeroSub').textContent = tr('aiw.heroSub', '');
+      backBtn.textContent = tr('aiw.back', '← Início');
+      inputEl.placeholder = tr('aiw.ph', 'Pergunte qualquer coisa ao Flowy AI...');
+
+      document.getElementById('aiBookSub').textContent = tr('aiw.bookSub', '');
+      document.getElementById('aiBNameLbl').textContent = tr('aiw.bookName', 'Seu nome');
+      document.getElementById('aiBContactLbl').textContent = tr('aiw.bookContact', 'WhatsApp ou e-mail');
+      document.getElementById('aiBSvcLbl').textContent = tr('aiw.bookSvc', 'O que você busca?');
+      document.getElementById('aiBGoalLbl').textContent = tr('aiw.bookGoal', 'Resumo rápido (opcional)');
+      document.getElementById('aiBGoal').placeholder = tr('aiw.bookGoalPh', '');
+      document.getElementById('aiBSubmit').textContent = tr('aiw.bookSubmit', 'Agendar diagnóstico grátis →');
+      document.getElementById('aiBookOkTitle').textContent = tr('aiw.bookOkTitle', 'Pedido recebido!');
+      document.getElementById('aiBookOkText').textContent = tr('aiw.bookOkText', '');
+      document.getElementById('aiBookNew').textContent = tr('aiw.bookNew', 'Enviar outro pedido');
+
+      const sel = document.getElementById('aiBSvc');
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+      [['auto', 'aiw.bookSvc1'], ['crm', 'aiw.bookSvc2'], ['web', 'aiw.bookSvc3'], ['cons', 'aiw.bookSvc4']].forEach(([v, k]) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = tr(k, v);
+        sel.appendChild(o);
+      });
+      if (prevVal) sel.value = prevVal;
+
+      promptsBox.innerHTML = '';
+      const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+      [
+        { key: 'aiw.p1', run: () => replyWithTyping(tr('aiw.a1', ''), diagActions()) },
+        { key: 'aiw.p2', run: () => replyWithTyping(tr('aiw.aCrm', ''), crmActions()) },
+        { key: 'aiw.p3', run: () => replyWithTyping(tr('aiw.a2', ''), diagActions()) }
+      ].forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ai-prompt-card';
+        const span = document.createElement('span');
+        span.textContent = tr(item.key, item.key);
+        btn.appendChild(span);
+        btn.insertAdjacentHTML('beforeend', arrowSvg);
+        btn.addEventListener('click', () => {
+          addMsg('usr', span.textContent);
+          item.run();
+        });
+        promptsBox.appendChild(btn);
+      });
+    }
+
+    function setOpen(next) {
+      pop.classList.toggle('open', next);
+      fab.classList.toggle('open', next);
+      fab.setAttribute('aria-expanded', String(next));
+      wrap.classList.remove('pulse');
+      if (next && !askPane.hidden && !feed.hidden) setTimeout(() => inputEl.focus(), 180);
+    }
+
     fab.addEventListener('click', () => setOpen(!pop.classList.contains('open')));
+    expandBtn.addEventListener('click', () => pop.classList.toggle('expanded'));
     closeBtn.addEventListener('click', () => setOpen(false));
+    tabAsk.addEventListener('click', () => setTab('ask'));
+    tabBook.addEventListener('click', () => setTab('book'));
+    backBtn.addEventListener('click', showWelcomeMode);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && pop.classList.contains('open')) setOpen(false);
     });
@@ -1668,13 +1704,37 @@
       if (!val) return;
       inputEl.value = '';
       addMsg('usr', val);
-      if (leadStep > 0) {
-        handleLeadInput(val);
-        return;
-      }
       const res = answerFor(val);
-      if (res.lead) startLeadFlow();
-      else replyWithTyping(res.text, res.actions);
+      if (res) replyWithTyping(res.text, res.actions);
+    });
+
+    bookForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = (document.getElementById('aiBName').value || '').trim().slice(0, 100);
+      const contact = (document.getElementById('aiBContact').value || '').trim().slice(0, 160);
+      const svc = document.getElementById('aiBSvc').value || 'auto';
+      const goal = (document.getElementById('aiBGoal').value || '').trim().slice(0, 260);
+      if (!name || !contact) return;
+      const isEmail = contact.includes('@');
+      const payload = {
+        lead_nome: name,
+        lead_email: isEmail ? contact : '',
+        lead_telefone: isEmail ? '' : contact,
+        lead_servicos: svc,
+        lead_mensagem: goal,
+        lead_origem: 'flowy_ai_booking'
+      };
+      if (window.FlowikCRM && typeof window.FlowikCRM.trackLead === 'function') {
+        window.FlowikCRM.trackLead(payload);
+      }
+      bookForm.style.display = 'none';
+      bookOk.hidden = false;
+    });
+
+    document.getElementById('aiBookNew').addEventListener('click', () => {
+      bookForm.reset();
+      bookForm.style.display = 'flex';
+      bookOk.hidden = true;
     });
 
     renderLabels();
@@ -1683,7 +1743,7 @@
     setTimeout(() => {
       if (!pop.classList.contains('open')) {
         wrap.classList.add('pulse');
-        setTimeout(() => wrap.classList.remove('pulse'), 4800);
+        setTimeout(() => wrap.classList.remove('pulse'), 4500);
       }
     }, 1800);
   }

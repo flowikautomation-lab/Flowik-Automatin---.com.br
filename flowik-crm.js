@@ -413,7 +413,7 @@
   document.addEventListener('submit', event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
-    if (form.id === 'aiForm') return; // handled by AI assistant widget
+    if (form.id === 'aiForm' || form.id === 'aiBookForm') return; // handled by AI assistant widget
     injectUtmsIntoForm(form);
     if (
       hasAnyField(form, NAME_SELS) ||
