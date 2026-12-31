@@ -1,5 +1,5 @@
 /* =====================================================================
-   FLOWIK CRM — FUNNEL PIXEL, UTM CAPTURE, CONSENT CENTER & ROUTES
+   FLOWIK CRM | FUNNEL PIXEL, UTM CAPTURE, CONSENT CENTER & ROUTES
    Offer / Funnel: "Flowik Automation"
    - Non-blocking (async / deferred / keepalive)
    - Cookie-consent gated pixel loading (localStorage)
@@ -303,8 +303,8 @@
     const msg = document.getElementById('ckSavedMsg');
     if (!msg) return;
     msg.textContent = accepted
-      ? tr('ckp.savedOn', '✓ Preferências salvas — análise ativada.')
-      : tr('ckp.savedOff', '✓ Preferências salvas — apenas essenciais ativos.');
+      ? tr('ckp.savedOn', '✓ Preferências salvas: análise ativada.')
+      : tr('ckp.savedOff', '✓ Preferências salvas: apenas essenciais ativos.');
     msg.classList.add('show');
     clearTimeout(savedMsgTimer);
     savedMsgTimer = setTimeout(() => msg.classList.remove('show'), 3600);

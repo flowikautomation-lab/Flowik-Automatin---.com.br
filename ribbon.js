@@ -1,5 +1,5 @@
 /* =====================================================================
-   FLOWIK AUTOMATION — RAZOR-SHARP 3D HELICAL LIGHT STREAM
+   FLOWIK AUTOMATION | RAZOR-SHARP 3D HELICAL LIGHT STREAM
    - Native HiDPI crisp filaments (up to 1.5x / 2200px, N=110 smooth spline)
    - Tight, subtle bilinear halo (0.20x -> 0.10x, zero blocky 0.03x smudge)
    - Crisp fiber-optic bundle stays refined and legible in EVERY section

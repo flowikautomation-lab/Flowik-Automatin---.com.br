@@ -712,7 +712,7 @@
             ty2.remove();
             const m2 = document.createElement('div');
             m2.className = 'msg';
-            m2.innerHTML = `<div class="av p">MA</div><div class="bd"><b>Marina</b>${tr('js.sl2', 'Approved — great scope, please send it now.')}</div>`;
+            m2.innerHTML = `<div class="av p">MA</div><div class="bd"><b>Marina</b>${tr('js.sl2', 'Approved: great scope, please send it now.')}</div>`;
             msgsEl.appendChild(m2);
 
             // 4. Flowik confirms execution
@@ -1225,7 +1225,7 @@
   if (form && okEl) {
     form.addEventListener('submit', e => {
       e.preventDefault();
-      okEl.textContent = tr('cta.ok', '✓ received — our team will reply within 24h.');
+      okEl.textContent = tr('cta.ok', '✓ received: our team will reply within 24h.');
       form.reset();
     });
   }
@@ -1438,7 +1438,7 @@
   }
 
   /* =========================================================
-     18. FLOATING AI ASSISTANT WIDGET — FLOWY AI (All Pages)
+     18. FLOATING AI ASSISTANT WIDGET | FLOWY AI (All Pages)
      ========================================================= */
   function initAiWidget() {
     if (document.getElementById('aiFab')) return;
